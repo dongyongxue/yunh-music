@@ -31,7 +31,7 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(760px,calc(100% - 32px))
 <div class="atlas" id="albumlist"></div><noscript><p>开启 JavaScript 即可浏览专辑详情。</p></noscript>
 </div></section>
 <section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio">
-<p class="eyebrow">ABOUT THE ARTIST</p><div><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="艺术家 · 工作室创始人" data-en="Artist · Studio founder">艺术家 · 工作室创始人</p><div id="bio-text"></div><a class="text-link" href="https://suno.com/@yunhsound" target="_blank" rel="noopener noreferrer" data-zh="Suno 主页 ↗" data-en="YUN H on Suno ↗">Suno 主页 ↗</a></div>
+<p class="eyebrow">ABOUT THE ARTIST</p><div><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="艺术家 · 工作室创始人" data-en="Artist · Studio founder">艺术家 · 工作室创始人</p><div id="bio-text"></div></div>
 </div></section>
 <dialog id="album-dialog" aria-labelledby="album-title"><div class="album-shell">
 <div class="album-toolbar"><p class="eyebrow" id="album-kicker">YUN H / ALBUM</p><button type="button" id="close-album" aria-label="关闭专辑"><span aria-hidden="true">×</span></button></div>
@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id), E=(tag,text='',cl='')=>{const e=documen
 let lang='zh',selected=null,trigger=null,openingFromURL=false;
 try{if(localStorage.getItem('yunh-site-lang')==='en')lang='en'}catch{}
 const S=(zh,en)=>lang==='zh'?zh:en;
-const safeUrl=u=>{if(!u)return null;try{const x=new URL(u);if(x.protocol==='https:'&&['suno.com','www.douyin.com','v.douyin.com','music.163.com','y.qq.com','channels.weixin.qq.com','www.qishui.com','open.spotify.com','music.apple.com','www.youtube.com','youtu.be','astralnotes.art'].includes(x.hostname))return x.href;}catch{}return null;};
+const safeUrl=u=>{if(!u)return null;try{const x=new URL(u);if(x.protocol==='https:'&&['www.douyin.com','v.douyin.com','music.163.com','y.qq.com','channels.weixin.qq.com','www.qishui.com','open.spotify.com','music.apple.com','www.youtube.com','youtu.be','astralnotes.art'].includes(x.hostname))return x.href;}catch{}return null;};
 const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):(t||'');
 function row(t,i){
  const cell=E('div','','track'), h=E('h3',lang==='en'&&t.en?t.en:t.title);
