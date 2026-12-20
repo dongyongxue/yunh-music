@@ -13,6 +13,25 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(760px,calc(100% - 32px))
 @media(max-width:760px){.wrap{width:calc(100% - 44px)}.atlas{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:490px}.hero h1{font-size:clamp(64px,14vw,108px)}.bio{grid-template-columns:1fr;gap:12px}.bio>p{padding:0}}
 @media(max-width:530px){.hero-grid{position:relative;display:flex;align-items:end;min-height:500px;min-height:clamp(440px,65svh,550px);width:100%}.hero-copy{padding:0 22px 33px}.hero h1{margin:8px 0 9px;font-size:clamp(68px,19vw,98px)}.hero .slogan{font-size:17px}.hero-frame{position:absolute;inset:0 0 0 0;overflow:hidden}.hero-frame img{object-position:center 30%}.hero-frame::after{background:linear-gradient(0deg,#08090a 0%,#08090ae8 22%,#08090a30 53%,transparent 75%)}.explore{margin-top:18px;font-size:13px;padding:10px 14px}.section-head{margin-bottom:25px}.nav nav{gap:17px}.album-shell{padding-inline:16px}.album-hero{grid-template-columns:104px minmax(0,1fr);gap:14px}.intro{font-size:13px}.detail-cover .cover{border-radius:10px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Artist-led editorial rhythm: portrait, one featured record, archive. */
+html:lang(zh-CN) .hero h1{letter-spacing:.035em;font-weight:700;font-size:clamp(100px,12vw,174px)}
+html:lang(en) .hero h1{letter-spacing:-.075em;font-size:clamp(90px,12vw,170px)}
+.hero .slogan{letter-spacing:.01em;font-weight:450}
+.featured{padding:clamp(56px,8vw,112px) 0;background:#eeeef0;color:#171719}
+.featured-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(34px,8vw,115px)}
+.featured-art{position:relative;isolation:isolate;aspect-ratio:1;padding:clamp(20px,4vw,50px);display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse at 40% 35%,#ffffff,#e4e5e8 82%);border-radius:5px}
+.featured-art img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;box-shadow:0 19px 30px rgba(15,18,26,.16);border-radius:3px}
+.featured-copy{padding-block:12px}
+.featured h2{margin:12px 0 17px;font-size:clamp(62px,9vw,132px);line-height:1;letter-spacing:.01em;font-weight:720}
+html:lang(en) .featured h2{letter-spacing:-.065em}
+.featured-lede{max-width:26ch;font-size:clamp(17px,2vw,23px);line-height:1.58;color:#45454b;text-wrap:pretty}
+.featured-cta{display:inline-flex;align-items:center;gap:11px;margin-top:23px;padding:8px 0;font-weight:630;font-size:15px;border-bottom:1px solid #8c8c91}
+.featured-cta:hover{border-color:#161618;color:#45454b}
+.shelf{background:#fff}.section-head h2{margin-top:0}
+@media(max-width:760px){.featured-grid{gap:30px}}
+@media(max-width:630px){.featured-grid{grid-template-columns:1fr;gap:26px}.featured-copy{grid-row:1;padding:0}.featured h2{margin:9px 0 12px;font-size:clamp(56px,13vw,80px)}.featured-lede{max-width:28ch}.featured-cta{margin-top:13px}.featured-art{padding:clamp(24px,8vw,48px)}}
+@media(max-width:530px){html:lang(zh-CN) .hero h1,html:lang(en) .hero h1{font-size:clamp(64px,17vw,92px)}.section-head h2{font-size:clamp(32px,10vw,48px)}}
 </style>
 <script defer src="./catalog.js"></script>
 </head><body>
@@ -22,12 +41,20 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(760px,calc(100% - 32px))
 <main id="top">
 <section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
 <div class="hero-copy"><p class="eyebrow">YUN H AI SOUND LAB</p><h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
-<p class="slogan" data-zh="一息成音，回响无尽。" data-en="A breath becomes sound. The echo lives on.">一息成音，回响无尽。</p>
-<a class="explore" href="#albums"><span data-zh="探索专辑" data-en="Explore albums">探索专辑</span><span aria-hidden="true">↓</span></a></div>
+<p class="slogan" data-zh="把旧故事，唱成新歌。" data-en="Old stories, sung anew.">把旧故事，唱成新歌。</p>
+<a class="explore" href="#albums"><span data-zh="浏览专辑" data-en="Browse albums">浏览专辑</span><span aria-hidden="true">↓</span></a></div>
 <figure class="hero-frame"><img src="./portrait-yunh.jpg" width="864" height="1536" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></figure>
 </div></section>
+<section id="featured" class="featured" aria-labelledby="featured-title"><div class="wrap featured-grid">
+<div class="featured-art"><img src="./cover-echo.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div>
+<div class="featured-copy">
+<p class="eyebrow" data-zh="精选专辑" data-en="FEATURED ALBUM">精选专辑</p>
+<h2 id="featured-title" data-zh="回声" data-en="Echo">回声</h2>
+<p class="featured-lede" data-zh="从一座静默的庭院出发，听一声如何穿过深空，又折回内心。" data-en="A sound leaves a silent courtyard, crosses deep space, and turns inward.">从一座静默的庭院出发，听一声如何穿过深空，又折回内心。</p>
+<a class="featured-cta" id="featured-open" href="?album=echo" aria-haspopup="dialog"><span data-zh="查看《回声》" data-en="Explore Echo">查看《回声》</span><span aria-hidden="true">↗</span></a>
+</div></div></section>
 <section id="albums" class="shelf" aria-labelledby="albums-title" tabindex="-1"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">DISCOGRAPHY</p><h2 id="albums-title" data-zh="专辑" data-en="Albums">专辑</h2></div><p id="catalog-summary"></p></div>
+<div class="section-head"><div><h2 id="albums-title" data-zh="全部专辑" data-en="All albums">全部专辑</h2></div><p id="catalog-summary"></p></div>
 <div class="atlas" id="albumlist"></div><noscript><p>开启 JavaScript 即可浏览专辑详情。</p></noscript>
 </div></section>
 <section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio">
@@ -96,6 +123,7 @@ function render(){
  $('bio-text').replaceChildren(...((C.bio?.[lang]||[]).map(v=>E('p',v))));
  $('portrait').alt=S('昀赫的艺术家肖像','Artist portrait of YUN H'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
 }
+$('featured-open').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=e.currentTarget;openAlbum('echo');});
 $('lang').addEventListener('click',()=>{lang=S('en','zh');try{localStorage.setItem('yunh-site-lang',lang)}catch{}render();});
 $('close-album').addEventListener('click',()=>$('album-dialog').close());
 $('album-dialog').addEventListener('close',()=>{selected=null;const u=new URL(location.href);u.searchParams.delete('album');history.replaceState(null,'',u);if(trigger?.isConnected)trigger.focus({preventScroll:true});trigger=null;});
