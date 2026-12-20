@@ -1,48 +1,104 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="昀赫 YUN H 音乐官网。聆听公开作品，探索专辑目录。"><meta name="theme-color" content="#08090c">
-<title>昀赫 YUN H · 音乐官网</title>
-<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./site.css"><script defer src="./catalog.js"></script><script defer src="./site.js"></script>
+<meta name="description" content="昀赫 YUN H 音乐官网。浏览专辑、曲目与艺术家介绍。"><meta name="theme-color" content="#0a0b0c">
+<title>昀赫 YUN H · 音乐官网</title><link rel="icon" href="./mark.svg">
+<style>:root{color-scheme:light;--ink:#1d1d1f;--muted:#626267;--white:#f5f5f7;--max:1160px;--r:16px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;color:var(--ink);background:#fff}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}h1,h2,h3,p,figure{margin:0}button:focus-visible,a:focus-visible{outline:2px solid #0071e3;outline-offset:5px}.wrap{width:min(var(--max),calc(100% - 96px));margin-inline:auto}.skip{position:fixed;z-index:9;transform:translateY(-130%);background:#fff;padding:12px}.skip:focus{transform:none}
+.topbar{position:sticky;z-index:5;top:0;background:#101114;color:#f5f5f7;border-bottom:1px solid #ffffff14}.nav{height:53px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:8px;font-weight:750;font-size:13px;letter-spacing:.13em}.nav nav{display:flex;align-items:center;gap:27px;font-size:13px}.nav a:hover,.nav button:hover{color:#b7c3d1}.nav button{min-width:30px;height:33px;padding:0;border:0;background:none;cursor:pointer}
+.hero{background:#08090a;color:#f5f5f7;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr minmax(340px,47%);align-items:center;min-height:clamp(530px,64vw,760px)}.hero-copy{padding:58px 0 64px;position:relative;z-index:1}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted)}.hero .eyebrow{color:#a9abb2}.hero h1{font-size:clamp(100px,14vw,205px);letter-spacing:-.10em;line-height:1.06;margin:14px 0 16px;font-weight:760}.hero :lang(en) h1{letter-spacing:-.085em}.slogan{font-size:clamp(18px,2.2vw,28px);font-weight:520;color:#d3d3d7;line-height:1.35}.explore{display:inline-flex;align-items:center;gap:18px;padding:12px 17px 12px 19px;border-radius:99px;margin-top:30px;background:#f5f5f7;color:#141416;font-size:14px;font-weight:650;transition:background .2s}.explore:hover{background:#dadade}.hero-frame{align-self:stretch;position:relative;overflow:hidden;min-width:0}.hero-frame img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:50% 38%}.hero-frame::after{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(90deg,#08090a,transparent 21%,transparent 90%,#08090a),linear-gradient(0deg,#08090a 0%,transparent 12%)}
+.shelf{padding:clamp(56px,8vw,114px) 0;background:var(--white);outline:none}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:clamp(28px,4vw,52px)}.section-head h2,.bio h2{font-size:clamp(46px,7vw,85px);line-height:1;letter-spacing:-.07em;margin-top:10px;font-weight:740}.section-head>p{color:var(--muted);font-size:14px;padding-bottom:3px}.atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 24px}.album{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;border-radius:var(--r)}.cover{aspect-ratio:1;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);background:var(--tint,#333);display:grid;place-items:center;box-shadow:0 6px 15px #15152315}.cover img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.75,.25,1)}.cover .sigil{color:white;font-size:2rem}.album-caption{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.album-caption h3{font-size:clamp(15px,1.9vw,22px);font-weight:660;letter-spacing:-.025em;line-height:1.2;overflow-wrap:anywhere}.album-caption span{color:#55555b;flex:none;font-size:18px;line-height:1;transition:transform .25s}.album:hover .cover img{transform:scale(1.035)}.album:hover .album-caption span{transform:translateX(3px)}.about{padding:clamp(58px,8vw,112px) 0}.bio{display:grid;grid-template-columns:1fr 2fr;gap:24px}.bio>p{padding-top:17px}.bio h2{margin:0 0 15px;font-size:clamp(36px,6vw,68px)}.role{font-weight:650}.bio #bio-text{margin:16px 0 20px;color:var(--muted);line-height:1.65}.bio #bio-text p+p{margin-top:8px}.text-link,.track a,.album-listen{color:#0066cc}.text-link:hover,.track a:hover,.album-listen:hover{text-decoration:underline}footer{background:var(--white)}.foot{display:flex;justify-content:space-between;gap:12px;padding-block:24px;font-size:12px;color:var(--muted)}
+body:has(dialog[open]){overflow:hidden}dialog{width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 42px);border:0;border-radius:24px;padding:0;color:var(--ink);background:#fff;box-shadow:0 32px 95px #11111149;overscroll-behavior:contain;transform-origin:50% 80%}dialog::backdrop{background:#09091194;backdrop-filter:blur(8px)}dialog[open]{animation:open .35s cubic-bezier(.2,.77,.25,1) both}.album-shell{padding:0 34px 28px}.album-toolbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;min-height:63px;background:#fff}.album-toolbar button{display:grid;place-items:center;cursor:pointer;background:var(--white);border:0;border-radius:50%;width:42px;height:42px;font-size:30px;line-height:1}.album-toolbar button:hover{background:#e8e8ea}.album-hero{display:grid;grid-template-columns:clamp(120px,25vw,202px) 1fr;align-items:center;gap:26px;padding-bottom:26px}.detail-cover{perspective:850px}.detail-cover .cover{transform-origin:14% center;animation:open-cover .6s cubic-bezier(.19,1,.22,1) both}.album-hero h2{font-size:clamp(24px,5vw,44px);letter-spacing:-.046em;line-height:1.1;overflow-wrap:anywhere}.intro{color:var(--muted);font-size:14px;line-height:1.58;margin-top:9px;clear:both}.album-listen{display:inline-block;margin-top:9px}.trackhead{display:flex;justify-content:space-between;align-items:center;padding:10px 0;color:var(--muted);font-size:13px}.trackhead h3{font-size:17px;color:var(--ink)}.track{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid #e6e6e9;padding:11px 1px}.track h3{font-size:14px;font-weight:600;overflow-wrap:anywhere}.num,.track-note{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.track-note{display:block;font-weight:400;margin-top:3px}.track a{font-size:13px;white-space:nowrap}.empty-right{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.menu-note{color:var(--muted);padding:14px 0;font-size:14px;border-top:1px solid #eee}
+@keyframes open{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}@keyframes open-cover{from{transform:rotateY(-32deg)}to{transform:none}}
+@media(max-width:760px){.wrap{width:calc(100% - 44px)}.atlas{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:490px}.hero h1{font-size:clamp(64px,14vw,108px)}.bio{grid-template-columns:1fr;gap:12px}.bio>p{padding:0}}
+@media(max-width:530px){.hero-grid{position:relative;display:flex;align-items:end;min-height:500px;min-height:clamp(440px,65svh,550px);width:100%}.hero-copy{padding:0 22px 33px}.hero h1{margin:8px 0 9px;font-size:clamp(68px,19vw,98px)}.hero .slogan{font-size:17px}.hero-frame{position:absolute;inset:0 0 0 0;overflow:hidden}.hero-frame img{object-position:center 30%}.hero-frame::after{background:linear-gradient(0deg,#08090a 0%,#08090ae8 22%,#08090a30 53%,transparent 75%)}.explore{margin-top:18px;font-size:13px;padding:10px 14px}.section-head{margin-bottom:25px}.nav nav{gap:17px}.album-shell{padding-inline:16px}.album-hero{grid-template-columns:104px minmax(0,1fr);gap:14px}.intro{font-size:13px}.detail-cover .cover{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script defer src="./catalog.js"></script>
 </head><body>
 <a class="skip" href="#albums">跳到专辑 / Skip to albums</a>
-<canvas id="stars" aria-hidden="true"></canvas>
-<header><div class="nav">
-<a class="wordmark" href="#top"><img src="./mark.svg" alt="" width="30" height="30"> YUN H</a>
-<nav aria-label="主导航"><a href="#tracks" data-zh="聆听" data-en="Listen">聆听</a><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English" aria-pressed="false">EN</button></nav>
-</div></header>
+<header class="topbar"><div class="wrap nav"><a href="#top" class="brand" aria-label="YUN H"><img src="./mark.svg" width="24" height="24" alt="">YUN H</a>
+<nav aria-label="主导航"><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
 <main id="top">
-<section class="hero" aria-labelledby="title">
-<div class="eyebrow"><span class="dot"></span> YUN H AI SOUND LAB</div>
-<h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
-<p class="subline" data-zh="音乐作品官网" data-en="Official Music Site">音乐作品官网</p>
+<section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
+<div class="hero-copy"><p class="eyebrow">YUN H AI SOUND LAB</p><h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
 <p class="slogan" data-zh="一息成音，回响无尽。" data-en="A breath becomes sound. The echo lives on.">一息成音，回响无尽。</p>
-<a class="cta" href="#albums" data-zh="进入作品 ↓" data-en="Explore works ↓">进入作品 ↓</a>
-</section>
-<section id="albums" class="section" aria-labelledby="albums-title" tabindex="-1">
-<p class="eyebrow"><span class="dot"></span> 01 / ALBUM ARCHIVE</p>
-<h2 id="albums-title" data-zh="专辑档案" data-en="Album archive">专辑档案</h2>
-<p class="intro" id="catalog-summary"></p>
-<div class="atlas" id="albumlist"></div>
-<noscript><p>开启 JavaScript 即可浏览专辑详情。<a href="https://suno.com/@yunhsound">在 Suno 聆听昀赫</a></p></noscript>
-</section>
-<section id="about" class="section about" aria-labelledby="about-title">
-<p class="eyebrow"><span class="dot"></span> 02 / ARTIST</p>
-<div class="bio"><div class="bio-mark" aria-hidden="true"><img src="./cover-artist.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div>
-<div><p class="eyebrow" data-zh="艺术家 · 工作室创始人" data-en="Artist · Studio founder">艺术家 · 工作室创始人</p><h2 id="about-title">昀赫 YUN H</h2><div id="bio-text"></div>
-<a href="https://suno.com/@yunhsound" target="_blank" rel="noopener noreferrer" data-zh="昀赫的 Suno 主页 ↗" data-en="YUN H on Suno ↗">昀赫的 Suno 主页 ↗</a></div></div>
-</section>
-<section id="tracks" class="section" aria-labelledby="tracks-title" tabindex="-1">
-<p class="eyebrow"><span class="dot"></span> 03 / TRACK INDEX</p><h2 id="tracks-title" data-zh="找一首歌" data-en="Find a track">找一首歌</h2>
-<div class="track-controls"><label for="track-query" data-zh="按歌名或专辑查找" data-en="Search by title or album">按歌名或专辑查找</label><input type="search" id="track-query" maxlength="120" autocomplete="off"><button type="button" id="clear-query" data-zh="清空" data-en="Clear">清空</button>
-<label class="only"><input type="checkbox" id="playable-only"> <span data-zh="只看可试听" data-en="With listening link only">只看可试听</span></label></div>
-<p class="intro" id="results-summary" role="status" aria-live="polite"></p><div id="tracklist" class="tracklist"></div>
-<button type="button" id="more-tracks" class="cta" data-zh="展开更多" data-en="Show more">展开更多</button>
-</section>
-<dialog id="album-dialog" aria-labelledby="album-title">
-<div class="album-shell"><div class="album-toolbar"><p class="eyebrow" id="album-kicker">YUN H / ALBUM</p><button type="button" id="close-album" data-zh="关闭 ×" data-en="Close ×">关闭 ×</button></div>
-<div id="album-cover" class="detail-cover" aria-hidden="true"></div><h2 id="album-title"></h2><p class="intro" id="album-description"></p><div class="tracklist" id="album-tracks"></div></div>
-</dialog>
+<a class="explore" href="#albums"><span data-zh="探索专辑" data-en="Explore albums">探索专辑</span><span aria-hidden="true">↓</span></a></div>
+<figure class="hero-frame"><img src="./portrait-yunh.jpg" width="864" height="1536" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></figure>
+</div></section>
+<section id="albums" class="shelf" aria-labelledby="albums-title" tabindex="-1"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">DISCOGRAPHY</p><h2 id="albums-title" data-zh="专辑" data-en="Albums">专辑</h2></div><p id="catalog-summary"></p></div>
+<div class="atlas" id="albumlist"></div><noscript><p>开启 JavaScript 即可浏览专辑详情。</p></noscript>
+</div></section>
+<section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio">
+<p class="eyebrow">ABOUT THE ARTIST</p><div><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="艺术家 · 工作室创始人" data-en="Artist · Studio founder">艺术家 · 工作室创始人</p><div id="bio-text"></div><a class="text-link" href="https://suno.com/@yunhsound" target="_blank" rel="noopener noreferrer" data-zh="Suno 主页 ↗" data-en="YUN H on Suno ↗">Suno 主页 ↗</a></div>
+</div></section>
+<dialog id="album-dialog" aria-labelledby="album-title"><div class="album-shell">
+<div class="album-toolbar"><p class="eyebrow" id="album-kicker">YUN H / ALBUM</p><button type="button" id="close-album" aria-label="关闭专辑"><span aria-hidden="true">×</span></button></div>
+<div class="album-hero"><div id="album-cover" class="detail-cover" aria-hidden="true"></div><div><h2 id="album-title"></h2><p class="intro" id="album-description"></p></div></div>
+<div class="trackhead"><h3 data-zh="曲目" data-en="Tracklist">曲目</h3><span id="track-count"></span></div><div id="album-tracks" class="tracklist"></div>
+</div></dialog>
 </main>
-<footer><div class="section foot"><span>昀赫 · YUN H AI SOUND LAB</span><a href="#top" data-zh="返回顶部 ↑" data-en="Back to top ↑">返回顶部 ↑</a></div></footer>
+<footer><div class="wrap foot"><span>YUN H AI SOUND LAB</span><a href="#top" data-zh="回到顶部 ↑" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
+<script>'use strict';
+const C=window.YUNH_CATALOG||{albums:[],tracks:[],bio:{zh:[],en:[]}};
+const $=id=>document.getElementById(id), E=(tag,text='',cl='')=>{const e=document.createElement(tag);e.textContent=text;if(cl)e.className=cl;return e;};
+let lang='zh',selected=null,trigger=null,openingFromURL=false;
+try{if(localStorage.getItem('yunh-site-lang')==='en')lang='en'}catch{}
+const S=(zh,en)=>lang==='zh'?zh:en;
+const safeUrl=u=>{if(!u)return null;try{const x=new URL(u);if(x.protocol==='https:'&&['suno.com','www.douyin.com','v.douyin.com','music.163.com','y.qq.com','channels.weixin.qq.com','www.qishui.com','open.spotify.com','music.apple.com','www.youtube.com','youtu.be','astralnotes.art'].includes(x.hostname))return x.href;}catch{}return null;};
+const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):(t||'');
+function row(t,i){
+ const cell=E('div','','track'), h=E('h3',lang==='en'&&t.en?t.en:t.title);
+ const note=lang==='en'?t.noteEn:t.note;if(note)h.append(E('span',note,'track-note'));
+ const duration=fmt(t.duration), url=safeUrl(t.url), right=url?E('a',S('试听 ↗','Listen ↗')):E('span',duration,'empty-right');
+ if(url){right.href=url;right.target='_blank';right.rel='noopener noreferrer';right.setAttribute('aria-label',S('试听：','Listen: ')+t.title);if(duration)h.append(E('span',duration,'track-note'));}
+ cell.append(E('span',String(t.position||i+1).padStart(2,'0'),'num'),h,right);
+ return cell;
+}
+function cover(a){
+ const box=E('div','','cover');box.style.setProperty('--tint',/^#[0-9a-f]{6}$/i.test(a.tint||'')?a.tint:'#56465c');
+ if(a.cover&&/^cover-[a-z0-9-]+\.(webp|jpg|png|svg)$/.test(a.cover)){
+  const img=E('img');img.src='./'+a.cover;img.alt='';img.width=600;img.height=600;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{img.remove();box.append(E('span','✦','sigil'));},{once:true});box.append(img);
+ }else box.append(E('span','✦','sigil'));
+ return box;
+}
+function albumBlocks(){
+ $('albumlist').replaceChildren(...C.albums.map(a=>{
+  const b=E('button','','album');b.type='button';
+  const caption=E('div','','album-caption'), name=lang==='en'?(a.en||a.zh):a.zh, arrow=E('span','↗');arrow.setAttribute('aria-hidden','true');
+  caption.append(E('h3',name),arrow); b.append(cover(a),caption);
+  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',S('打开专辑：','Open album: ')+name);
+  b.addEventListener('click',()=>{trigger=b;openAlbum(a.id);});return b;
+ }));
+ $('catalog-summary').textContent=S(C.albums.length+' 张专辑',C.albums.length+' albums');
+}
+function paintAlbum(a){
+ $('album-kicker').textContent='YUN H / '+String(C.albums.indexOf(a)+1).padStart(2,'0');
+ $('album-title').textContent=lang==='en'?(a.en||a.zh):a.zh;
+ $('album-description').textContent=(lang==='en'?a.descriptionEn:a.description)||''; const listen=safeUrl(a.listenUrl);if(listen){const link=E('a',S('试听专辑 ↗','Listen to album ↗'),'album-listen');link.href=listen;link.target='_blank';link.rel='noopener noreferrer';$('album-description').append(document.createElement('br'),link);}
+ $('album-cover').replaceChildren(cover(a));
+ $('track-count').textContent=(a.tracks||[]).length?S(a.tracks.length+' 首',a.tracks.length+' tracks'):'';
+ $('album-tracks').replaceChildren(...((a.tracks||[]).length?a.tracks.map((t,i)=>row(t,i)):[E('p',S('这张专辑的曲目暂未公开。','Tracks for this album are not listed yet.'),'menu-note')]));
+}
+function openAlbum(id){
+ const a=C.albums.find(e=>e.id===id);if(!a)return;
+ selected=a;paintAlbum(a);
+ if(!$('album-dialog').open)$('album-dialog').showModal();
+ if(!openingFromURL){const u=new URL(location.href);u.searchParams.set('album',a.id);history.replaceState(null,'',u);}
+ $('album-dialog').scrollTop=0; $('close-album').focus({preventScroll:true});
+}
+function render(){
+ document.documentElement.lang=S('zh-CN','en');document.title=S('昀赫 YUN H · 音乐官网','YUN H · Official Music Site');
+ for(const e of document.querySelectorAll('[data-zh][data-en]'))e.textContent=e.dataset[lang];
+ $('lang').textContent=S('EN','中');$('lang').setAttribute('aria-label',S('Switch to English','切换至中文'));
+ $('bio-text').replaceChildren(...((C.bio?.[lang]||[]).map(v=>E('p',v))));
+ $('portrait').alt=S('昀赫的艺术家肖像','Artist portrait of YUN H'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
+}
+$('lang').addEventListener('click',()=>{lang=S('en','zh');try{localStorage.setItem('yunh-site-lang',lang)}catch{}render();});
+$('close-album').addEventListener('click',()=>$('album-dialog').close());
+$('album-dialog').addEventListener('close',()=>{selected=null;const u=new URL(location.href);u.searchParams.delete('album');history.replaceState(null,'',u);if(trigger?.isConnected)trigger.focus({preventScroll:true});trigger=null;});
+$('album-dialog').addEventListener('click',ev=>{if(ev.target===$('album-dialog')){const b=ev.target.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)ev.target.close();}});
+render();const aid=new URL(location.href).searchParams.get('album');if(aid){openingFromURL=true;openAlbum(aid);openingFromURL=false;}
+</script>
 </body></html>
