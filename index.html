@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="昀赫 YUN H 音乐官网。聆听公开作品，探索专辑目录。"><meta name="theme-color" content="#08090c">
 <title>昀赫 YUN H · 音乐官网</title>
-<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./site.css"><script defer src="./site.js"></script>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./site.css"><script defer src="./catalog.js"></script><script defer src="./site.js"></script>
 </head><body>
-<a class="skip" href="#tracks">跳到试听 / Skip to listening</a>
+<a class="skip" href="#albums">跳到专辑 / Skip to albums</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header><div class="nav">
 <a class="wordmark" href="#top"><img src="./mark.svg" alt="" width="30" height="30"> YUN H</a>
@@ -17,24 +17,32 @@
 <h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
 <p class="subline" data-zh="音乐作品官网" data-en="Official Music Site">音乐作品官网</p>
 <p class="slogan" data-zh="一息成音，回响无尽。" data-en="A breath becomes sound. The echo lives on.">一息成音，回响无尽。</p>
-<a class="cta" href="#tracks" data-zh="开始聆听 ↓" data-en="Start listening ↓">开始聆听 ↓</a>
+<a class="cta" href="#albums" data-zh="进入作品 ↓" data-en="Explore works ↓">进入作品 ↓</a>
 </section>
-<section id="tracks" class="section" aria-labelledby="tracks-title">
-<p class="eyebrow"><span class="dot"></span> 01 / LISTEN</p><h2 id="tracks-title" data-zh="公开试听" data-en="Listen">公开试听</h2>
-<p class="intro" data-zh="这里收录已公开的版本。试听在原发布平台打开。" data-en="Public versions only. Listen on the original platform.">这里收录已公开的版本。试听在原发布平台打开。</p>
-<div id="tracklist" class="tracklist"></div>
-<noscript><p><a href="https://suno.com/@yunhsound">在 Suno 聆听昀赫 / Listen on Suno</a></p></noscript>
-</section>
-<section id="albums" class="section" aria-labelledby="albums-title">
-<p class="eyebrow"><span class="dot"></span> 02 / ALBUM INDEX</p><h2 id="albums-title" data-zh="专辑目录" data-en="Album index">专辑目录</h2>
-<p class="intro" data-zh="专辑目录与公开试听分开列出。目录不代表已全量发行。" data-en="An album index, separate from the public listening list.">专辑目录与公开试听分开列出。目录不代表已全量发行。</p>
-<div id="albumlist" class="atlas"></div>
+<section id="albums" class="section" aria-labelledby="albums-title" tabindex="-1">
+<p class="eyebrow"><span class="dot"></span> 01 / ALBUM ARCHIVE</p>
+<h2 id="albums-title" data-zh="专辑档案" data-en="Album archive">专辑档案</h2>
+<p class="intro" id="catalog-summary"></p>
+<div class="atlas" id="albumlist"></div>
+<noscript><p>开启 JavaScript 即可浏览专辑详情。<a href="https://suno.com/@yunhsound">在 Suno 聆听昀赫</a></p></noscript>
 </section>
 <section id="about" class="section about" aria-labelledby="about-title">
-<p class="eyebrow"><span class="dot"></span> 03 / ABOUT</p><h2 id="about-title">昀赫 YUN H</h2>
-<p class="intro" data-zh="昀赫的音乐作品、专辑与试听入口。诗词入歌，声音成景。" data-en="Songs and albums by YUN H, where poetry becomes music and music becomes a place.">昀赫的音乐作品、专辑与试听入口。诗词入歌，声音成景。</p>
-<a href="https://suno.com/@yunhsound" target="_blank" rel="noopener noreferrer" data-zh="昀赫的 Suno 主页 ↗" data-en="YUN H on Suno ↗">昀赫的 Suno 主页 ↗</a>
+<p class="eyebrow"><span class="dot"></span> 02 / ARTIST</p>
+<div class="bio"><div class="bio-mark" aria-hidden="true"><img src="./cover-artist.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div>
+<div><p class="eyebrow" data-zh="艺术家 · 工作室创始人" data-en="Artist · Studio founder">艺术家 · 工作室创始人</p><h2 id="about-title">昀赫 YUN H</h2><div id="bio-text"></div>
+<a href="https://suno.com/@yunhsound" target="_blank" rel="noopener noreferrer" data-zh="昀赫的 Suno 主页 ↗" data-en="YUN H on Suno ↗">昀赫的 Suno 主页 ↗</a></div></div>
 </section>
+<section id="tracks" class="section" aria-labelledby="tracks-title" tabindex="-1">
+<p class="eyebrow"><span class="dot"></span> 03 / TRACK INDEX</p><h2 id="tracks-title" data-zh="找一首歌" data-en="Find a track">找一首歌</h2>
+<div class="track-controls"><label for="track-query" data-zh="按歌名或专辑查找" data-en="Search by title or album">按歌名或专辑查找</label><input type="search" id="track-query" maxlength="120" autocomplete="off"><button type="button" id="clear-query" data-zh="清空" data-en="Clear">清空</button>
+<label class="only"><input type="checkbox" id="playable-only"> <span data-zh="只看可试听" data-en="With listening link only">只看可试听</span></label></div>
+<p class="intro" id="results-summary" role="status" aria-live="polite"></p><div id="tracklist" class="tracklist"></div>
+<button type="button" id="more-tracks" class="cta" data-zh="展开更多" data-en="Show more">展开更多</button>
+</section>
+<dialog id="album-dialog" aria-labelledby="album-title">
+<div class="album-shell"><div class="album-toolbar"><p class="eyebrow" id="album-kicker">YUN H / ALBUM</p><button type="button" id="close-album" data-zh="关闭 ×" data-en="Close ×">关闭 ×</button></div>
+<div id="album-cover" class="detail-cover" aria-hidden="true"></div><h2 id="album-title"></h2><p class="intro" id="album-description"></p><div class="tracklist" id="album-tracks"></div></div>
+</dialog>
 </main>
 <footer><div class="section foot"><span>昀赫 · YUN H AI SOUND LAB</span><a href="#top" data-zh="返回顶部 ↑" data-en="Back to top ↑">返回顶部 ↑</a></div></footer>
 </body></html>
