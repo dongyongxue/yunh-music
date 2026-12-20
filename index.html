@@ -40,7 +40,8 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(760px,calc(100% - 32px))
 </div></dialog>
 </main>
 <footer><div class="wrap foot"><span>YUN H AI SOUND LAB</span><a href="#top" data-zh="回到顶部 ↑" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
-<script>'use strict';
+<script>document.addEventListener('DOMContentLoaded',()=>{
+'use strict';
 const C=window.YUNH_CATALOG||{albums:[],tracks:[],bio:{zh:[],en:[]}};
 const $=id=>document.getElementById(id), E=(tag,text='',cl='')=>{const e=document.createElement(tag);e.textContent=text;if(cl)e.className=cl;return e;};
 let lang='zh',selected=null,trigger=null,openingFromURL=false;
@@ -100,5 +101,5 @@ $('close-album').addEventListener('click',()=>$('album-dialog').close());
 $('album-dialog').addEventListener('close',()=>{selected=null;const u=new URL(location.href);u.searchParams.delete('album');history.replaceState(null,'',u);if(trigger?.isConnected)trigger.focus({preventScroll:true});trigger=null;});
 $('album-dialog').addEventListener('click',ev=>{if(ev.target===$('album-dialog')){const b=ev.target.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)ev.target.close();}});
 render();const aid=new URL(location.href).searchParams.get('album');if(aid){openingFromURL=true;openAlbum(aid);openingFromURL=false;}
-</script>
+});</script>
 </body></html>
