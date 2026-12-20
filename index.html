@@ -33,6 +33,16 @@ html:lang(en) .featured h2{letter-spacing:-.065em}
 @media(max-width:630px){.featured-grid{grid-template-columns:1fr;gap:26px}.featured-copy{grid-row:1;padding:0}.featured h2{margin:9px 0 12px;font-size:clamp(56px,13vw,80px)}.featured-lede{max-width:28ch}.featured-cta{margin-top:13px}.featured-art{padding:clamp(24px,8vw,48px)}}
 @media(max-width:530px){html:lang(zh-CN) .hero h1,html:lang(en) .hero h1{font-size:clamp(64px,17vw,92px)}.section-head h2{font-size:clamp(32px,10vw,48px)}}
 .brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+
+.site-footer{background:#f5f5f7;border-top:1px solid #e6e6e9}
+.footer-connect{display:flex;align-items:center;justify-content:space-between;gap:16px 26px;padding-block:27px;border-bottom:1px solid #dedee3}
+.footer-connect h2{font-size:14px;letter-spacing:.045em;font-weight:650;white-space:nowrap;color:#333337}
+.foot-icons{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.foot-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d8d8de;border-radius:50%;color:#333337}
+.foot-icon svg{width:20px;height:20px;display:block}
+.foot-icon.is-pending{color:#747479;border-color:#e0e0e5}
+.foot-icon:not(.is-pending):hover{color:#1d1d1f;border-color:#77777d;background:#fff}
+@media(max-width:680px){.footer-connect{flex-direction:column;align-items:flex-start;padding-block:22px}.foot-icons{gap:6px}}
 </style>
 <script defer src="./catalog.js"></script>
 </head><body>
@@ -67,7 +77,20 @@ html:lang(en) .featured h2{letter-spacing:-.065em}
 <div class="trackhead"><h3 data-zh="曲目" data-en="Tracklist">曲目</h3><span id="track-count"></span></div><div id="album-tracks" class="tracklist"></div>
 </div></dialog>
 </main>
-<footer><div class="wrap foot"><span>YUN H AI SOUND LAB</span><a href="#top" data-zh="回到顶部 ↑" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
+<footer class="site-footer"><div class="wrap">
+ <div class="footer-connect"><h2 id="follow-title" data-zh="联系与关注" data-en="Connect &amp; follow">联系与关注</h2>
+ <ul class="foot-icons" aria-labelledby="follow-title">
+<li><a class="foot-icon" href="https://stargaze.asia/" aria-label="官网" data-label-zh="官网" data-label-en="Website" title="官网"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg></a></li>
+<li><a class="foot-icon" href="mailto:58007275@qq.com" aria-label="邮箱" data-label-zh="邮箱" data-label-en="Email" title="邮箱"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></g></svg></a></li>
+<li><span class="foot-icon is-pending" role="img" aria-label="抖音（暂未添加链接）" data-label-zh="抖音（暂未添加链接）" data-label-en="Douyin (link not added)" title="抖音（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.3 3c.35 2.7 2 4.4 4.7 4.7v3.2a8.2 8.2 0 0 1-4.6-1.45v6.2a5.45 5.45 0 1 1-5.45-5.45c.3 0 .57.02.85.07v3.25a2.3 2.3 0 1 0 1.38 2.1V3z"/></svg></span></li>
+<li><span class="foot-icon is-pending" role="img" aria-label="视频号（暂未添加链接）" data-label-zh="视频号（暂未添加链接）" data-label-en="WeChat Channels (link not added)" title="视频号（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9c-2.6-3.4-7-3.5-8.5-.7C.9 13 7 17 12 15c5 2 11.1-2 8.5-6.7C19 5.5 14.6 5.6 12 9Z"/><path d="M9 10.6 12 9l3 1.6M9 13.4l3 1.6 3-1.6"/></g></svg></span></li>
+<li><span class="foot-icon is-pending" role="img" aria-label="YouTube（暂未添加链接）" data-label-zh="YouTube（暂未添加链接）" data-label-en="YouTube (link not added)" title="YouTube（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></g></svg></span></li>
+<li><span class="foot-icon is-pending" role="img" aria-label="Instagram（暂未添加链接）" data-label-zh="Instagram（暂未添加链接）" data-label-en="Instagram (link not added)" title="Instagram（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></g></svg></span></li>
+<li><span class="foot-icon is-pending" role="img" aria-label="TikTok（暂未添加链接）" data-label-zh="TikTok（暂未添加链接）" data-label-en="TikTok (link not added)" title="TikTok（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.3 3c.35 2.7 2 4.4 4.7 4.7v3.2a8.2 8.2 0 0 1-4.6-1.45v6.2a5.45 5.45 0 1 1-5.45-5.45c.3 0 .57.02.85.07v3.25a2.3 2.3 0 1 0 1.38 2.1V3z"/></svg></span></li>
+<li><span class="foot-icon is-pending" role="img" aria-label="Facebook（暂未添加链接）" data-label-zh="Facebook（暂未添加链接）" data-label-en="Facebook (link not added)" title="Facebook（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.7 21v-8h2.65l.4-3.1H13.7v-2c0-.9.25-1.5 1.55-1.5h1.65V3.6a20 20 0 0 0-2.4-.14c-2.4 0-4.05 1.47-4.05 4.16V9.9H7.8V13h2.65v8z"/></svg></span></li>
+ </ul></div>
+ <div class="foot"><span>YUN H AI SOUND LAB</span><a href="#top" data-zh="回到顶部 ↑" data-en="Back to top ↑">回到顶部 ↑</a></div>
+</div></footer>
 <script>document.addEventListener('DOMContentLoaded',()=>{
 'use strict';
 const C=window.YUNH_CATALOG||{albums:[],tracks:[],bio:{zh:[],en:[]}};
@@ -120,6 +143,7 @@ function openAlbum(id){
 function render(){
  document.documentElement.lang=S('zh-CN','en');document.title=S('昀赫 YUN H · 音乐官网','YUN H · Official Music Site');
  for(const e of document.querySelectorAll('[data-zh][data-en]'))e.textContent=e.dataset[lang];
+ for(const e of document.querySelectorAll('[data-label-zh]')){const label=lang==='en'?e.dataset.labelEn:e.dataset.labelZh;e.setAttribute('aria-label',label);e.title=label;}
  $('lang').textContent=S('EN','中');$('lang').setAttribute('aria-label',S('Switch to English','切换至中文'));
  $('bio-text').replaceChildren(...((C.bio?.[lang]||[]).map(v=>E('p',v))));
  $('portrait').alt=S('昀赫的艺术家肖像','Artist portrait of YUN H'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
