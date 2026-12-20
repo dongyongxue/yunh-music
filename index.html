@@ -43,6 +43,31 @@ html:lang(en) .featured h2{letter-spacing:-.065em}
 .foot-icon.is-pending{color:#747479;border-color:#e0e0e5}
 .foot-icon:not(.is-pending):hover{color:#1d1d1f;border-color:#77777d;background:#fff}
 @media(max-width:680px){.footer-connect{flex-direction:column;align-items:flex-start;padding-block:22px}.foot-icons{gap:6px}}
+
+.hero-frame img{filter:saturate(.71) contrast(1.04)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:22px}
+.hero-actions .explore{margin-top:0}
+.hero-film-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding-inline:3px;color:#e4eaff;font-size:14px;font-weight:580}
+.hero-film-link:hover{text-decoration:underline;text-underline-offset:6px}
+.hero-track{font-size:12px;color:#cbcede;margin-top:9px}
+.film{background:#0d101a;color:#f6f8ff;padding:clamp(45px,7vw,94px) 0;border-top:1px solid #233554}
+.film-grid{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,88px)}
+.film .eyebrow{color:#a0c4fd}
+.film h2{font-size:clamp(49px,8vw,112px);line-height:.97;letter-spacing:-.075em;margin:12px 0 13px}
+.film-description{color:#c7cee1;font-size:clamp(15px,1.8vw,22px)}
+.film-tile{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;border:1px solid #354262;border-radius:16px;background:#101728}
+.film-tile img{width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;inset:auto auto 13px 13px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#f6f8ff;color:#0d101a}
+.film-tile:hover .film-play{background:#bdd8ff}
+.film-time{position:absolute;inset:auto 13px 13px auto;color:white;background:#10131dd9;padding:5px 8px;border-radius:5px;font-size:12px;font-variant-numeric:tabular-nums}
+#film-dialog{width:min(960px,calc(100% - 28px));background:#0d101a;color:#fff}
+.film-bar{display:flex;align-items:center;justify-content:space-between;padding:3px 11px 3px 16px}
+.film-bar h2{font-size:13px;letter-spacing:.1em}
+#close-film{border:0;border-radius:50%;width:44px;height:44px;background:transparent;font-size:25px;cursor:pointer}
+#close-film:hover{background:#26334a}
+#pulse-video{display:block;width:100%;max-height:calc(100dvh - 100px);aspect-ratio:16/9;background:#0d101a}
+.studio-credit{margin-top:22px;font-weight:650}
+@media(max-width:650px){.film-grid{grid-template-columns:1fr;gap:20px}.film h2{margin:8px 0}.hero-actions{margin-top:17px}}
 </style>
 <script defer src="./catalog.js"></script>
 </head><body>
@@ -51,10 +76,21 @@ html:lang(en) .featured h2{letter-spacing:-.065em}
 <nav aria-label="主导航"><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
 <main id="top">
 <section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow">YUN H AI SOUND LAB</p><h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
+<div class="hero-copy"><p class="eyebrow" data-zh="第一观测者 · 虚拟音乐人" data-en="THE FIRST OBSERVER · VIRTUAL ARTIST">第一观测者 · 虚拟音乐人</p><h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
 <p class="slogan" data-zh="把旧故事，唱成新歌。" data-en="Old stories, sung anew.">把旧故事，唱成新歌。</p>
-<a class="explore" href="#albums"><span data-zh="浏览专辑" data-en="Browse albums">浏览专辑</span><span aria-hidden="true">↓</span></a></div>
+<div class="hero-actions">
+<a class="explore" href="https://astralnotes.art/listen/#track-zhi" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span data-zh="听一首" data-en="Listen to a track">听一首</span></a>
+<a href="#brand-film" class="hero-film-link"><span data-zh="观看品牌片" data-en="Watch the film">观看品牌片</span><span aria-hidden="true">↘</span></a>
+</div><p class="hero-track" data-zh="试听：《知·知命》" data-en="Featured track: Zhi">试听：《知·知命》</p></div>
 <figure class="hero-frame"><img src="./portrait-yunh.jpg" width="864" height="1536" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></figure>
+</div></section>
+<section id="brand-film" class="film" aria-labelledby="film-title"><div class="wrap film-grid">
+  <div class="film-copy"><p class="eyebrow" data-zh="YUN H 品牌影像" data-en="A YUN H BRAND FILM">YUN H 品牌影像</p><h2 id="film-title">PULSE</h2><p class="film-description" data-zh="让声音有形。" data-en="Sound takes shape.">让声音有形。</p></div>
+  <a class="film-tile" id="open-film" href="./yunh-pulse.mp4" aria-haspopup="dialog" aria-label="播放 PULSE 品牌片" data-label-zh="播放 PULSE 品牌片" data-label-en="Play the PULSE brand film">
+    <img src="./yunh-pulse-cover.webp" width="1280" height="720" decoding="async" loading="lazy" alt="">
+    <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="film-time" aria-hidden="true">0:22</span>
+  </a>
 </div></section>
 <section id="featured" class="featured" aria-labelledby="featured-title"><div class="wrap featured-grid">
 <div class="featured-art"><img src="./cover-echo.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div>
@@ -69,13 +105,17 @@ html:lang(en) .featured h2{letter-spacing:-.065em}
 <div class="atlas" id="albumlist"></div><noscript><p>开启 JavaScript 即可浏览专辑详情。</p></noscript>
 </div></section>
 <section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio">
-<p class="eyebrow">ABOUT THE ARTIST</p><div><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="艺术家 · 工作室创始人" data-en="Artist · Studio founder">艺术家 · 工作室创始人</p><div id="bio-text"></div></div>
+<p class="eyebrow">ABOUT THE ARTIST</p><div><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="虚拟音乐人 · 第一观测者" data-en="Virtual artist · The First Observer">虚拟音乐人 · 第一观测者</p><div id="bio-text"></div><p class="studio-credit" data-zh="创作与制作：YUN H AI SOUND LAB" data-en="Created and produced by YUN H AI SOUND LAB">创作与制作：YUN H AI SOUND LAB</p></div>
 </div></section>
 <dialog id="album-dialog" aria-labelledby="album-title"><div class="album-shell">
 <div class="album-toolbar"><p class="eyebrow" id="album-kicker">YUN H / ALBUM</p><button type="button" id="close-album" aria-label="关闭专辑"><span aria-hidden="true">×</span></button></div>
 <div class="album-hero"><div id="album-cover" class="detail-cover" aria-hidden="true"></div><div><h2 id="album-title"></h2><p class="intro" id="album-description"></p></div></div>
 <div class="trackhead"><h3 data-zh="曲目" data-en="Tracklist">曲目</h3><span id="track-count"></span></div><div id="album-tracks" class="tracklist"></div>
 </div></dialog>
+<dialog id="film-dialog" aria-labelledby="film-dialog-title">
+<div class="film-bar"><h2 id="film-dialog-title">YUN H · PULSE</h2><button type="button" id="close-film" aria-label="关闭品牌片" data-label-zh="关闭品牌片" data-label-en="Close brand film">×</button></div>
+<video id="pulse-video" preload="none" controls playsinline poster="./yunh-pulse-cover.webp" data-src="./yunh-pulse.mp4"></video>
+</dialog>
 </main>
 <footer class="site-footer"><div class="wrap">
  <div class="footer-connect"><h2 id="follow-title" data-zh="联系与关注" data-en="Connect &amp; follow">联系与关注</h2>
@@ -155,4 +195,11 @@ $('album-dialog').addEventListener('close',()=>{selected=null;const u=new URL(lo
 $('album-dialog').addEventListener('click',ev=>{if(ev.target===$('album-dialog')){const b=ev.target.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)ev.target.close();}});
 render();const aid=new URL(location.href).searchParams.get('album');if(aid){openingFromURL=true;openAlbum(aid);openingFromURL=false;}
 });</script>
+<script>
+(()=>{const trigger=document.getElementById('open-film'), player=document.getElementById('pulse-video'), modal=document.getElementById('film-dialog');
+trigger.addEventListener('click', (event)=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof modal.showModal!=='function')return;event.preventDefault();modal.showModal();if(!player.hasAttribute('src'))player.src=player.dataset.src;player.play().catch(()=>{});});
+document.getElementById('close-film').addEventListener('click',()=>modal.close());
+modal.addEventListener('close',()=>{player.pause();trigger.focus();});
+})();
+</script>
 </body></html>
