@@ -332,13 +332,13 @@ let lang='zh',selected=null,trigger=null,openingFromURL=false;
 try{if(localStorage.getItem('yunh-site-lang')==='en')lang='en'}catch{}
 const S=(zh,en)=>lang==='zh'?zh:en;
 const safeUrl=u=>{if(!u)return null;try{const x=new URL(u);if(x.protocol==='https:'&&['www.douyin.com','v.douyin.com','music.163.com','y.qq.com','channels.weixin.qq.com','www.qishui.com','open.spotify.com','music.apple.com','www.youtube.com','youtu.be','astralnotes.art'].includes(x.hostname))return x.href;}catch{}return null;};
-const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):(t||'');
 function row(t,i){
  const cell=E('div','','track'), h=E('h3',lang==='en'&&t.en?t.en:t.title);
  const note=lang==='en'?t.noteEn:t.note;if(note)h.append(E('span',note,'track-note'));
- const duration=fmt(t.duration), url=safeUrl(t.url), right=url?E('a',S('试听 ↗','Listen ↗')):E('span',duration,'empty-right');
- if(url){right.href=url;right.target='_blank';right.rel='noopener noreferrer';right.setAttribute('aria-label',S('试听：','Listen: ')+t.title);if(duration)h.append(E('span',duration,'track-note'));}
- cell.append(E('span',Number.isFinite(t.position)&&t.position>0?String(t.position).padStart(2,'0'):'—','num'),h,right);
+ const url=safeUrl(t.url), right=url?E('a',S('试听 ↗','Listen ↗')):null;
+ if(url){right.href=url;right.target='_blank';right.rel='noopener noreferrer';right.setAttribute('aria-label',S('试听：','Listen: ')+t.title);}
+ cell.append(E('span',Number.isFinite(t.position)&&t.position>0?String(t.position).padStart(2,'0'):'—','num'),h);
+ if(right)cell.append(right);
  return cell;
 }
 function cover(a){
