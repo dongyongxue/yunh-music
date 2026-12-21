@@ -187,7 +187,7 @@ html:lang(zh-CN) .hero h1,html:lang(en) .hero h1{font-size:clamp(63px,17vw,91px)
 .hero-frame{overflow:hidden}
 .hero-copy{padding-block:78px 104px}
 html:lang(zh-CN) .hero h1{font-size:initial;margin:18px 0 17px;line-height:1;letter-spacing:0}
-.noir-wordmark{width:clamp(248px,29vw,423px);height:auto}
+.noir-wordmark{width:clamp(198px,23vw,334px);height:auto;filter:url(#yunh-mark-fine)}
 html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 .hero .eyebrow,.hero-track,.hero-index{color:#c1c5c5}
 .hero .eyebrow::before{background:#c9d3d3;box-shadow:none}
@@ -205,7 +205,7 @@ html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 .hero-frame img{object-position:center 38%;transform:none}
 .hero-copy{width:100%;padding:32px 24px 67px}
 .hero .slogan{font-size:18px}
-.noir-wordmark{width:clamp(195px,53vw,274px)}
+.noir-wordmark{width:clamp(158px,43vw,219px)}
 .hero-index{left:24px}
 .about .bio{grid-template-columns:1fr;gap:26px}
 .noir-about-picture img{max-height:390px}
@@ -214,6 +214,7 @@ html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 </style>
 <script defer src="./catalog.js?v=c75b5b6"></script>
 </head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="yunh-mark-fine" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="erode" radius="0.48"/></filter></defs></svg>
 <a class="skip" href="#albums">跳到专辑 / Skip to albums</a>
 <header class="topbar"><div class="wrap nav"><a href="#top" class="brand" aria-label="YUN H"><img src="./yunh-logo.webp" width="32" height="32" alt="">YUN H</a>
 <nav aria-label="主导航"><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
@@ -328,7 +329,8 @@ function render(){
  for(const e of document.querySelectorAll('[data-zh][data-en]'))e.textContent=e.dataset[lang];
  for(const e of document.querySelectorAll('[data-label-zh]')){const label=lang==='en'?e.dataset.labelEn:e.dataset.labelZh;e.setAttribute('aria-label',label);e.title=label;}
  $('lang').textContent=S('EN','中');$('lang').setAttribute('aria-label',S('Switch to English','切换至中文'));
- $('bio-text').replaceChildren(...((C.bio?.[lang]||[]).map(v=>E('p',v))));
+ const editorialBio={zh:['昀赫是虚拟音乐人、制作人，也是 YUN H AI SOUND LAB 的创始人。他以「第一观测者」的身份，在中国器乐、电子音乐与管弦乐之间，寻找时间留下的声音。','《错代》从上世纪五十年代写到九十年代，每个年代一首流行歌，每首歌都藏着一处时间的破绽。终曲《空号》里，一个尚不存在的号码拨通了九十年代的电话。','《大荒谣》用十二个时辰讲完天地的一次轮回。从赭石、朱砂到墨，《丹青·万象》为十二种颜色逐一谱曲。','有一张唱片，他只写给了一个人。从《第一页》到《最后一页》，《手稿》里的十首钢琴独奏，是一位父亲留给儿子的十封信。'],en:['YUN H is a virtual artist, producer and founder of YUN H AI SOUND LAB. Working as the First Observer, he draws on Chinese instruments, electronics and orchestral writing to explore time and memory.','For Another Era, he imagined five lost pop songs, one for each decade from the 1950s to the 1990s. A single detail gives each one away. On the closing track, No Such Number, a phone rings in the nineties. The call comes from a number that doesn’t exist yet.','In The Great Wilderness Chronicle, the life of a world unfolds over the twelve divisions of a traditional Chinese day. The Chromatic Atlas gives twelve colours a voice, from ochre and cinnabar to ink.','One record was written for an audience of one. From First Page to Last Page, the ten solo piano pieces on Manuscript are a father’s letters to his son.']};
+ $('bio-text').replaceChildren(...editorialBio[lang].map(v=>E('p',v)));
  $('portrait').alt=S('昀赫的艺术家肖像','Artist portrait of YUN H'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
 }
 $('featured-open').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=e.currentTarget;openAlbum('echo');});
