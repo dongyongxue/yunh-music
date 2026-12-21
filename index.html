@@ -174,6 +174,41 @@ html:lang(zh-CN) .hero h1,html:lang(en) .hero h1{font-size:clamp(63px,17vw,91px)
 .hero-frame img,.featured-art img{transform:none}
 .hero-actions a:active,.film-tile:active,.album:active,.foot-icon:not(.is-pending):active{transform:none}
 }
+
+/* NOIR / use the full portrait plate as the hero background, not a picture card. */
+.hero{--noir-bg:#020405;background:var(--noir-bg);isolation:isolate;position:relative}
+.hero-grid{position:relative;display:flex;align-items:center;min-height:clamp(570px, min(47vw,83svh),850px)}
+.hero-frame{position:absolute;inset:0;mask-image:none;align-self:auto;z-index:-1}
+.hero-frame::after{content:none}
+.hero-frame picture{display:block;width:100%;height:100%}
+.hero-frame img{object-fit:cover;object-position:62% center;filter:none;transform:translate3d(0,var(--portrait-shift,0px),0) scale(var(--portrait-scale,1.045))}
+.hero-frame{overflow:hidden}
+.hero-copy{padding-block:78px 104px}
+html:lang(zh-CN) .hero h1{font-size:initial;margin:18px 0 17px;line-height:1;letter-spacing:0}
+.noir-wordmark{width:clamp(248px,29vw,423px);height:auto}
+html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
+.hero .eyebrow,.hero-track,.hero-index{color:#c1c5c5}
+.hero .eyebrow::before{background:#c9d3d3;box-shadow:none}
+.hero .slogan{color:#f0f0ee}
+.hero-actions .explore{background:#efefec}
+.hero-film-link{color:#ededeb}
+.about{background:#080b0c;color:#edeeed}
+.about .bio{grid-template-columns:minmax(170px,.82fr) 1fr;align-items:center;gap:clamp(30px,7vw,125px)}
+.noir-about-picture img{width:100%;max-height:490px;object-fit:contain;object-position:center}
+.noir-bio-kicker,.about .bio #bio-text,.about .studio-credit{color:#b8c0c1}
+.about .bio h2{margin-top:14px}
+.noir-count-note{font-size:.9em;display:block;margin-top:5px}
+@media(max-width:730px){
+.hero-grid{align-items:flex-end;width:100%;min-height:max(565px,83svh)}
+.hero-frame img{object-position:center 38%;transform:none}
+.hero-copy{width:100%;padding:32px 24px 67px}
+.hero .slogan{font-size:18px}
+.noir-wordmark{width:clamp(195px,53vw,274px)}
+.hero-index{left:24px}
+.about .bio{grid-template-columns:1fr;gap:26px}
+.noir-about-picture img{max-height:390px}
+}
+@media(prefers-reduced-motion:reduce){.hero-frame img{transform:none}}
 </style>
 <script defer src="./catalog.js?v=c75b5b6"></script>
 </head><body>
@@ -182,13 +217,13 @@ html:lang(zh-CN) .hero h1,html:lang(en) .hero h1{font-size:clamp(63px,17vw,91px)
 <nav aria-label="主导航"><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
 <main id="top">
 <section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow" data-zh="第一观测者 · 虚拟音乐人" data-en="THE FIRST OBSERVER · VIRTUAL ARTIST">第一观测者 · 虚拟音乐人</p><h1 id="title" data-zh="昀赫" data-en="YUN H">昀赫</h1>
+<div class="hero-copy"><p class="eyebrow" data-zh="第一观测者 · 虚拟音乐人" data-en="THE FIRST OBSERVER · VIRTUAL ARTIST">第一观测者 · 虚拟音乐人</p><h1 id="title"><img class="noir-wordmark" src="./yunh-noir-mark.webp" width="997" height="357" alt="昀赫"><span class="noir-name-en">YUN H</span></h1>
 <p class="slogan" data-zh="把旧故事，唱成新歌。" data-en="Old stories, sung anew.">把旧故事，唱成新歌。</p>
 <div class="hero-actions">
 <a class="explore" href="https://astralnotes.art/listen/#track-zhi" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span data-zh="听一首" data-en="Listen to a track">听一首</span></a>
 <a href="#brand-film" class="hero-film-link"><span data-zh="观看品牌片" data-en="Watch the film">观看品牌片</span><span aria-hidden="true">↘</span></a>
 </div><p class="hero-track" data-zh="试听：《知·知命》" data-en="Featured track: Zhi">试听：《知·知命》</p></div>
-<figure class="hero-frame"><img src="./portrait-yunh.jpg" width="864" height="1536" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></figure><a class="hero-index" href="#brand-film"><span class="hero-index-line" aria-hidden="true"></span><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">向下探索</span></a>
+<figure class="hero-frame"><picture><source media="(max-width:730px)" srcset="./yunh-mobile.webp"><img src="./yunh-hero.webp" width="1920" height="819" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></picture></figure><a class="hero-index" href="#brand-film"><span class="hero-index-line" aria-hidden="true"></span><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">向下探索</span></a>
 </div></section>
 <section id="brand-film" class="film" aria-labelledby="film-title"><div class="wrap film-grid">
   <div class="film-copy" data-enter><p class="eyebrow" data-zh="YUN H 品牌影像" data-en="A YUN H BRAND FILM">YUN H 品牌影像</p><h2 id="film-title">PULSE</h2><p class="film-description" data-zh="让声音有形。" data-en="Sound takes shape.">让声音有形。</p></div>
@@ -211,7 +246,7 @@ html:lang(zh-CN) .hero h1,html:lang(en) .hero h1{font-size:clamp(63px,17vw,91px)
 <div class="atlas" id="albumlist"></div><noscript><p>开启 JavaScript 即可浏览专辑详情。</p></noscript>
 </div></section>
 <section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio" data-enter>
-<p class="eyebrow">ABOUT THE ARTIST</p><div><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="虚拟音乐人 · 第一观测者" data-en="Virtual artist · The First Observer">虚拟音乐人 · 第一观测者</p><div id="bio-text"></div><p class="studio-credit" data-zh="创作与制作：YUN H AI SOUND LAB" data-en="Created and produced by YUN H AI SOUND LAB">创作与制作：YUN H AI SOUND LAB</p></div>
+<figure class="noir-about-picture"><img src="./yunh-live.webp" width="1122" height="1402" loading="lazy" decoding="async" alt=""></figure><div><p class="eyebrow noir-bio-kicker">ABOUT THE ARTIST</p><h2 id="about-title">昀赫 YUN H</h2><p class="role" data-zh="虚拟音乐人 · 第一观测者" data-en="Virtual artist · The First Observer">虚拟音乐人 · 第一观测者</p><div id="bio-text"></div><p class="studio-credit" data-zh="创作与制作：YUN H AI SOUND LAB" data-en="Created and produced by YUN H AI SOUND LAB">创作与制作：YUN H AI SOUND LAB</p></div>
 </div></section>
 <dialog id="album-dialog" aria-labelledby="album-title"><div class="album-shell">
 <div class="album-toolbar"><p class="eyebrow" id="album-kicker">YUN H / ALBUM</p><button type="button" id="close-album" aria-label="关闭专辑"><span aria-hidden="true">×</span></button></div>
@@ -269,7 +304,7 @@ function albumBlocks(){
   b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',S('打开专辑：','Open album: ')+name);
   b.addEventListener('click',()=>{trigger=b;openAlbum(a.id);});return b;
  }));
- $('catalog-summary').textContent=S(C.albums.length+' 张专辑',C.albums.length+' albums');
+ $('catalog-summary').replaceChildren(document.createTextNode(S(C.albums.length+' 张专辑 · 收录 286 首',C.albums.length+' albums · 286 tracks in the catalog')),E('span',S('本站已列出 '+C.albums.reduce((n,a)=>n+(a.tracks||[]).length,0)+' 首曲目',C.albums.reduce((n,a)=>n+(a.tracks||[]).length,0)+' tracks listed on this site'),'noir-count-note'));
 }
 function paintAlbum(a){
  $('album-kicker').textContent='YUN H / '+String(C.albums.indexOf(a)+1).padStart(2,'0');
