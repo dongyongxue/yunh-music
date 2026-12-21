@@ -237,6 +237,18 @@ html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 @media(max-width:350px){.platform-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero-frame .observer-overlay{position:absolute;inset:0;pointer-events:none;display:block}
 .hero-frame .observer-overlay img{inset:0;filter:none}
+
+/* Match the straighter, level reference without changing the original brushwork. */
+.noir-wordmark{transform:rotate(7deg);transform-origin:50% 50%}
+#channels-dialog{width:min(376px,calc(100% - 36px));background:#101314;color:#f1f0ed;border:1px solid #a3a7a426;border-radius:16px;max-height:calc(100dvh - 48px)}
+.channels-sheet{padding:23px 24px 24px}
+.channels-head{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.channels-head h2{font-size:18px;line-height:1.25}
+.channels-head button{width:44px;height:44px;border:1px solid #ffffff25;border-radius:50%;background:none;font-size:25px;line-height:1;cursor:pointer}
+.channels-sheet figure{margin:12px auto 0;width:min(245px,100%);padding:8px;background:white;border-radius:8px}
+.channels-sheet img{display:block;width:100%;height:auto}
+.channels-sheet p{margin-top:13px;color:#c6c9c8;font-size:13px;line-height:1.55}
+button.foot-icon{padding:0;cursor:pointer;background:transparent}
 </style>
 <script defer src="./catalog.js?v=c75b5b6"></script>
 </head><body>
@@ -284,6 +296,11 @@ html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 <div class="album-hero"><div id="album-cover" class="detail-cover" aria-hidden="true"></div><div><h2 id="album-title"></h2><p class="intro" id="album-description"></p></div></div>
 <div class="trackhead"><h3 data-zh="曲目" data-en="Tracklist">曲目</h3><span id="track-count"></span></div><div id="album-tracks" class="tracklist"></div>
 </div></dialog>
+<dialog id="channels-dialog" aria-labelledby="channels-title"><div class="channels-sheet">
+<div class="channels-head"><h2 id="channels-title" data-zh="昀赫 · 视频号" data-en="YUN H · WeChat Channels">昀赫 · 视频号</h2><form method="dialog"><button autofocus type="submit" aria-label="关闭视频号码" data-label-zh="关闭视频号码" data-label-en="Close WeChat Channels code">×</button></form></div>
+<figure><img src="./yunh-wechat-channels.jpeg" width="480" height="514" loading="lazy" decoding="async" alt="昀赫视频号的微信扫码图" data-alt-zh="昀赫视频号的微信扫码图" data-alt-en="WeChat Channels code for YUN H"></figure>
+<p data-zh="微信扫一扫。用手机打开时，可截图后在微信「扫一扫」选相册识别。" data-en="Scan with WeChat. On this phone, take a screenshot and select it from your album in WeChat Scan.">微信扫一扫。用手机打开时，可截图后在微信「扫一扫」选相册识别。</p>
+</div></dialog>
 <dialog id="film-dialog" aria-labelledby="film-dialog-title">
 <div class="film-bar"><h2 id="film-dialog-title">YUN H · PULSE</h2><button type="button" id="close-film" aria-label="关闭品牌片" data-label-zh="关闭品牌片" data-label-en="Close brand film">×</button></div>
 <video id="pulse-video" preload="none" controls playsinline poster="./yunh-pulse-cover.webp" data-src="./yunh-pulse.mp4"></video>
@@ -304,7 +321,7 @@ html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 <li><a class="foot-icon" href="https://stargaze.asia/" aria-label="官网" data-label-zh="官网" data-label-en="Website" title="官网"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg></a></li>
 <li><a class="foot-icon" href="mailto:58007275@qq.com" aria-label="邮箱" data-label-zh="邮箱" data-label-en="Email" title="邮箱"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></g></svg></a></li>
 <li><span class="foot-icon is-pending" role="img" aria-label="抖音（暂未添加链接）" data-label-zh="抖音（暂未添加链接）" data-label-en="Douyin (link not added)" title="抖音（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.3 3c.35 2.7 2 4.4 4.7 4.7v3.2a8.2 8.2 0 0 1-4.6-1.45v6.2a5.45 5.45 0 1 1-5.45-5.45c.3 0 .57.02.85.07v3.25a2.3 2.3 0 1 0 1.38 2.1V3z"/></svg></span></li>
-<li><span class="foot-icon is-pending" role="img" aria-label="视频号（暂未添加链接）" data-label-zh="视频号（暂未添加链接）" data-label-en="WeChat Channels (link not added)" title="视频号（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9c-2.6-3.4-7-3.5-8.5-.7C.9 13 7 17 12 15c5 2 11.1-2 8.5-6.7C19 5.5 14.6 5.6 12 9Z"/><path d="M9 10.6 12 9l3 1.6M9 13.4l3 1.6 3-1.6"/></g></svg></span></li>
+<li><button class="foot-icon" type="button" id="open-channels" aria-haspopup="dialog" aria-controls="channels-dialog" aria-label="显示昀赫视频号码" data-label-zh="显示昀赫视频号码" data-label-en="Show YUN H WeChat Channels code" title="视频号"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9c-2.6-3.4-7-3.5-8.5-.7C.9 13 7 17 12 15c5 2 11.1-2 8.5-6.7C19 5.5 14.6 5.6 12 9Z"/><path d="M9 10.6 12 9l3 1.6M9 13.4l3 1.6 3-1.6"/></g></svg></button></li>
 <li><span class="foot-icon is-pending" role="img" aria-label="YouTube（暂未添加链接）" data-label-zh="YouTube（暂未添加链接）" data-label-en="YouTube (link not added)" title="YouTube（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></g></svg></span></li>
 <li><span class="foot-icon is-pending" role="img" aria-label="Instagram（暂未添加链接）" data-label-zh="Instagram（暂未添加链接）" data-label-en="Instagram (link not added)" title="Instagram（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></g></svg></span></li>
 <li><span class="foot-icon is-pending" role="img" aria-label="TikTok（暂未添加链接）" data-label-zh="TikTok（暂未添加链接）" data-label-en="TikTok (link not added)" title="TikTok（暂未添加链接）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.3 3c.35 2.7 2 4.4 4.7 4.7v3.2a8.2 8.2 0 0 1-4.6-1.45v6.2a5.45 5.45 0 1 1-5.45-5.45c.3 0 .57.02.85.07v3.25a2.3 2.3 0 1 0 1.38 2.1V3z"/></svg></span></li>
@@ -432,6 +449,13 @@ modal.addEventListener('close',()=>{player.pause();trigger.focus();});
  };
  new MutationObserver(observe).observe(document.getElementById('albumlist'),{childList:true});
  observe();
+})();
+</script>
+<script>
+(()=>{const b=document.getElementById('open-channels'),d=document.getElementById('channels-dialog'),img=d.querySelector('img');
+b.addEventListener('click',()=>{img.alt=document.documentElement.lang==='en'?img.dataset.altEn:img.dataset.altZh;if(!d.open)d.showModal();});
+d.addEventListener('click',e=>{if(e.target===d)d.close();});
+d.addEventListener('close',()=>b.focus({preventScroll:true}));
 })();
 </script>
 </body></html>
