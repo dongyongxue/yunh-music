@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>唱片架 · 昀赫</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f4f3;--dim:#ababad;--card:clamp(152px,52vw,305px);--gold:#c9b187;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;background:#101012;color:var(--ink)}*{box-sizing:border-box}body{margin:0;min-width:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button,.stage{-webkit-tap-highlight-color:transparent} :is(button,.stage):focus:not(:focus-visible),html[data-input="pointer"] :is(button,.stage):focus{outline:none} :is(button,.stage):focus-visible{outline:2px solid #c6c6ca;outline-offset:4px}header{max-width:1120px;margin:auto;padding:22px clamp(20px,6vw,74px);font-size:12px;font-weight:650;letter-spacing:.15em}header span{display:inline-block;margin-left:12px;color:var(--dim);font-weight:400;letter-spacing:.06em}main{text-align:center;max-width:1120px;margin:auto}h1{font-size:clamp(32px,5.7vw,70px);font-weight:650;line-height:1.1;letter-spacing:.05em;margin:clamp(18px,4vh,50px) 0 10px}p{margin:0}.hint{font-size:14px;color:var(--dim)}.stage{height:calc(var(--card) + clamp(38px,8vh,94px));width:100%;overflow:hidden;position:relative;perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate}.stage.dragging{cursor:grabbing}.stage:before{content:"";position:absolute;inset:4% 0 0;background:radial-gradient(ellipse at center,#34313255,transparent 65%);pointer-events:none}.disc-card{position:absolute;inset:50% auto auto 50%;width:var(--card);aspect-ratio:1;padding:0;transform-origin:center;will-change:transform;cursor:inherit}.disc-card.current{cursor:pointer}.sleeve{position:absolute;inset:0;display:block;border-radius:6px;box-shadow:0 25px 55px #0008,0 1px 0 #fff2 inset;background:linear-gradient(145deg,#423e44,#211e25);overflow:hidden;z-index:1}.sleeve::after{content:"";position:absolute;inset:0;background:#08080b;opacity:var(--shade,0);pointer-events:none}.sleeve img{display:block;width:100%;height:100%;object-fit:cover}.vinyl{position:absolute;width:96%;height:96%;left:2%;top:2%;border-radius:50%;background:radial-gradient(circle,#121212 0 2%,#7c6a55 2.4% 15%,#171717 15.5% 22%,transparent 22.5%),linear-gradient(142deg,#fff0 40%,#c8b29624 57%,#fff0 76%),repeating-radial-gradient(circle,#181818 0 1px,#222 2px 3.7px,#121212 4.3px);border:1px solid #7776;box-shadow:2px 4px 18px #000a;transform:translateX(var(--reveal,0%));transition:transform 370ms cubic-bezier(.2,.72,.28,1)}.stage.dragging .vinyl{transition:none}.now{padding:0 20px 22px}.now h2{font-size:clamp(21px,4vw,30px);margin:0 0 5px;font-weight:620}.meta{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0 0}.round{width:44px;height:44px;border:1px solid #ffffff28;border-radius:50%;display:grid;place-items:center}.round:hover,.text:hover{background:#ffffff12}.round svg{width:17px;height:17px}.text{min-height:44px;padding:0 17px;border:1px solid #ffffff28;border-radius:50px;font-size:14px}.controls [disabled]{opacity:.3;cursor:default}.all{padding:12px 16px;margin:4px auto 28px;color:var(--dim);font-size:14px;text-decoration:underline;text-underline-offset:4px}.all:hover{color:#fff}dialog{border:1px solid #ffffff22;border-radius:21px;background:#1b1b1e;color:var(--ink);width:min(540px,calc(100% - 28px));max-height:min(76dvh,690px);padding:0;overscroll-behavior:contain}dialog::backdrop{background:#000a;backdrop-filter:blur(7px)}dialog header{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#1b1b1e;position:sticky;top:0;padding:14px 20px;border-bottom:1px solid #fff2;z-index:1}dialog h2{letter-spacing:0;font-size:22px;margin:0}dialog ul{margin:0;padding:0 20px 15px;list-style:none}dialog li{border-bottom:1px solid #fff1;font-size:15px;padding:11px 0;display:grid;grid-template-columns:34px 1fr;gap:9px;text-align:left}dialog li span{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}dialog li.list-choice{display:block;padding:0}dialog li.list-choice button{width:100%;text-align:left;padding:12px 0}body:has(dialog[open]){overflow:hidden}@media(max-width:420px){header{padding-block:17px}.controls{margin-top:14px}}@media(prefers-reduced-motion:reduce){.vinyl{transition:none}.disc-card{will-change:auto}}
+.audio-toggle{padding:11px 14px;min-height:44px;font-size:14px;color:var(--dim)}.audio-toggle:hover{color:#fff}.audio-toggle[aria-pressed=true]{color:var(--gold)}.audio-toggle[hidden]{display:none}
+html,body{background:transparent;min-height:0}main{padding-top:0!important;padding-bottom:1.15rem!important}dialog{max-height:min(76vh,640px)}</style>
+
+<main><p class="hint" id="shelf-hint">左右轻拨，点正中的唱片看曲目</p><div id="stage" class="stage" role="region" aria-label="立体唱片架，可使用左右方向键" tabindex="0"></div>
+<div class="now"><h2 id="name" aria-live="polite"></h2><p id="status" class="meta"></p><div class="controls"><button type="button" class="round" id="prev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="text" id="open">查看曲目</button><button type="button" class="round" id="next" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div><button type="button" id="all" class="all">全部专辑</button><button type="button" id="sound" class="audio-toggle" aria-pressed="false">开启声音</button><audio id="sample" preload="none" playsinline></audio></div></main>
+<dialog id="detail" aria-labelledby="dialogTitle"><header><h2 id="dialogTitle"></h2><form method="dialog"><button class="round" aria-label="关闭" autofocus>×</button></form></header><ul id="list"></ul></dialog>
+<script>
+const A=[{"id":"origin","n":"起源","c":"cover-origin.webp","t":[[1,"起源 / ORIGIN"],[2,"观星 / STARGAZING"],[3,"火塘新柴（改自初春） / NEW FIREWOOD FOR THE HEARTH"],[4,"长乐歌"],[5,"天若有情（改编）"],[6,"逍遥仙（翻唱） / THE CAREFREE IMMORTAL (COVER)"],[7,"逍遥仙（曲改） / THE CAREFREE IMMORTAL (REIMAGINED)"],[8,"不回天"],[9,"再上九万里"],[10,"Dragon’s Gate"],[11,"When Heaven Learns Your Name"],[12,"Plastic moon"],[13,"Beso Vibanka"],[14,"cracked blue oceans"],[15,"凝望 / GAZE"],[17,"听见 / HEAR"],[18,"天亮 / TIAN LIANG"],[19,"画地为牢 / CAGE WITHIN"]]},{"id":"great-wilderness","n":"大荒谣","c":"cover-great-wilderness.webp","t":[[1,"大荒谣·引"],[2,"大荒谣·初"],[3,"大荒谣·上古"],[4,"大荒谣·拾火"],[5,"大荒谣·刻石"],[6,"大荒谣·请神"],[7,"大荒谣·问天"],[8,"大荒谣·裂帛"],[9,"大荒谣·补天"],[10,"大荒谣·祭坛"],[11,"大荒谣·归墟"],[12,"大荒谣·弥"],[13,"大荒谣·终"]]},{"id":"flourishing-age","n":"盛世","c":"cover-flourishing-age.webp","t":[[1,"盛世"],[2,"成康"],[3,"文景"],[4,"建元"],[5,"建武"],[6,"开皇"],[7,"贞观"],[8,"开元"],[9,"嘉祐"],[10,"永乐"],[11,"康乾"],[12,"今时"]]},{"id":"this-human-world","n":"人间","c":"cover-this-human-world.webp","t":[[1,"人间"],[2,"忽然人间 / SUDDENLY, THE HUMAN WORLD"],[3,"十九文钱 / NINETEEN COPPER COINS"],[4,"老爷"],[5,"中了 / MADE IT"],[6,"我不是股神 / I'M NO STOCK MARKET GOD"],[7,"第三辆车"],[8,"Red Light"],[9,"EVERYTHING’S FINE"],[10,"先把今天过完"],[11,"希望"],[12,"Laundry Day Lullaby"],[13,"Burnt Toast"],[14,"Detuned Mmm-Notes"],[15,"Aisle Eleven Oranges"],[16,"Blue Spoon Motel"],[17,"5x9"],[18,"Movie talk"],[19,"放下吧"],[20,"站台"],[21,"先生，雨停了么"],[22,"Leave it in the Bone"],[23,"Soft Little Clicks（钢琴独奏）"],[24,"Paper Cup Weather"],[25,"Tape Cartwheel"],[26,"Blue Lip Print"],[27,"Almost Out Coffee"],[28,"Drawer Junk Lottery"],[29,"Orange Juice Collarbone"],[30,"Leftover Constellations"],[31,"Leftover Lightning"],[32,"da-da-da-da"],[33,"半匹红纱 / HALF A BOLT OF RED SILK"],[34,"再战 / BATTLE ON"],[35,"招娣 / ZHAODI"],[36,"想当年 / BACK THEN"],[37,"风铃 / WIND CHIMES"],[38,"ELEVATOR 47"],[39,"藏经阁 / SCRIPTURE PAVILION"],[40,"比武 / DUEL"],[41,"修仙 / XIUXIAN"],[42,"登台 / TAKE THE STAGE"],[44,"经过 / PASSING THROUGH"],[45,"他，就在那里 / HE, STILL THERE"],[46,"大二八 / DA ER BA"],[47,"长征 / THE LONG MARCH"],[48,"天黑以前 / BEFORE NIGHTFALL"],[49,"无人认领 / UNCLAIMED"],[50,"留言 / MESSAGE"],[51,"黑幕 / BEHIND THE CURTAIN"],[52,"老枪 / OLD GUN"],[53,"DRINK THE MOON"],[54,"又读红楼 / RED CHAMBER REVISITED"],[55,"无二 / NO SECOND SELF"],[56,"山神庙 / THE MOUNTAIN SHRINE"],[57,"未竟 / UNFINISHED"],[58,"TICKET / 车票"],[59,"取经 / THE PILGRIMAGE"],[60,"我的开场白 / MY OPENING LINE"],[61,"丽江 / LIJIANG"],[62,"风知道 / THE WIND KNOWS"],[63,"了凡 / LIAO FAN"],[64,"稻明居 / DAO MING JU"],[65,"后来的你 / THE YOU YOU BECAME"],[66,"花开 / FIRST BLOOM"],[67,"改戏"],[68,"候鸟 / MIGRATORY BIRDS"],[69,"玉环 / YU HUAN"],[70,"长大 / GROW UP"],[71,"月がこぼれる"],[72,"野火 / WILDFIRE"],[73,"慢慢原谅 / LEARNING TO FORGIVE"],[74,"知否知否 / ZHI FOU ZHI FOU"],[75,"The World Can Wait"],[76,"山南山北 / SHAN NAN SHAN BEI"],[77,"如梦令 / AS IN A DREAM"],[78,"木兰 / MULAN"],[79,"声声慢 / SHENG SHENG MAN"]]},{"id":"undimmed","n":"不昧","c":"cover-undimmed.webp","t":[[1,"四十二章经"],[2,"和合梦"],[3,"百家姓"],[4,"烟火"],[5,"默九"],[6,"旅社"],[7,"忍道（Nindō）"],[8,"梦回西城"],[9,"解不开的缘"],[10,"高风余韵"],[11,"初晓"],[12,"你好"],[13,"月球相遇"],[14,"嘉赫"],[15,"微光琴弦"],[16,"昀赫"],[17,"龙椅"],[18,"龙袍"],[19,"牛马江湖"],[20,"秦川烈酒"],[21,"神游"],[22,"鹿宴"],[23,"魔杖"],[24,"金刚咒"],[25,"半山"],[26,"留白"],[27,"空相"],[28,"孤芳自赏"],[29,"金刚经"],[30,"Geritol"],[31,"雅俗共赏"],[32,"江湖自赏"],[33,"桥北"],[34,"旧书未启"],[35,"拾荒"],[36,"假如"],[37,"岁月回甘"],[38,"光明的序章"],[39,"我这一生啊"],[40,"今生谣"],[41,"我来过"],[42,"归还"],[43,"听见我来过"]]},{"id":"unresolved","n":"难平","c":"cover-unresolved.webp","t":[[1,"花落空门"],[2,"来生"],[3,"山河不语"],[4,"飞鸟"],[5,"喜剧之王（改编）"],[6,"难平"],[7,"安和桥（改编）"],[8,"难圆"],[9,"不朽（改编）"],[10,"悲与哀"],[11,"那天以后"],[12,"那盏灯还亮着"],[13,"抱抱"],[14,"吴哥窟"],[15,"入画 / INTO THE PAINTING"],[16,"春秋叹 / CHUNQIU TAN"]]},{"id":"echo","n":"回声","c":"cover-echo.webp","t":[[1,"回声 / ECHO"],[2,"寂应 / SILENT RESPONSE"],[3,"第七重帷幕 / THE SEVENTH VEIL"],[4,"无碍 / UNOBSTRUCTED"],[5,"混搭星球 / MIXTAPE PLANET"],[6,"Distant"],[7,"折叠 / FOLD"],[8,"失重 / ZERO GRAVITY"],[9,"月背"],[10,"神殿 / SANCTUM"],[11,"地心 / CORE"],[12,"霾 / HAZE"],[13,"IF YOU HEAR ME｜如果听见我"],[14,"盲 / BLINDSIGHT"],[15,"错层 / OFFSET"],[16,"MONSTER / 怪物"],[17,"66°N"],[18,"BORROWED SUN"],[19,"失控 / CASCADE"],[20,"弦 / STRING"],[21,"远方 / BEYOND THE HORIZON"],[22,"SAFE ZONE / 安全区"],[23,"皆为空"],[24,"善哉"],[25,"HUMAN"],[26,"绿洲 / OASIS"],[27,"桃源诗"],[28,"将进酒"]]},{"id":"chromatic-atlas","n":"丹青·万象","c":"cover-chromatic-atlas.webp","t":[[1,"丹青·引"],[2,"赭石 · LUKU"],[3,"朱砂 · CINABRIO"],[4,"石青 · LAJWARD"],[5,"孔雀蓝 · YAX"],[6,"藤黄 · PITA"],[7,"石绿 · GLAS"],[8,"胭脂 · ROUGE"],[9,"泥金 · ORO"],[10,"黛 · AI"],[11,"珰珥 · CHELYS"],[12,"铅白 · CERUSA"],[13,"墨 · MO"]]},{"id":"beyond-the-mountain","n":"山那边","c":"cover-beyond-the-mountain.webp","t":[[1,"山那边"],[2,"隐于云端的阶梯"],[3,"越过山巅的初见"],[4,"发光森林的低语"],[5,"玻璃瀑布的齐鸣"],[6,"星辰律动的回旋"],[7,"沉睡时光的镜湖"],[8,"俏皮的蘑菇兵"],[9,"倒挂生长的时钟花"],[10,"水晶宫殿的加冕礼"],[11,"星海里的捕梦船"],[12,"回家的路"]]},{"id":"another-era","n":"错代","c":"cover-another-era.webp","t":[[1,"编号 / NUMBER"],[2,"HIDDEN FRAME / 暗格"],[3,"重影 / DOUBLE EXPOSURE"],[4,"未播 / UNAired"],[5,"NO SUCH NUMBER / 空号"]]},{"id":"olivias-magic","n":"Olivia’s Magic","c":"cover-olivias-magic.webp","t":[[1,"First Light"],[2,"The Wind Remembers"],[3,"Paper Birds"],[4,"Beneath the Trees"],[5,"Quiet Rivers"],[6,"The Sleepless Lanterns"],[7,"Moon Garden"],[8,"Giants"],[9,"Through the Storm"],[10,"Where Lost Things Go"],[11,"Before Dawn"],[12,"Olivia's Magic"],[13,"偷星星的猫 / THE CAT WHO STOLE THE STARS"]]},{"id":"guan-shan-he","n":"观山河","c":"cover-guan-shan-he.webp","t":[[1,"万里同风"],[2,"云起"],[3,"九曲"],[4,"紫宸"],[5,"飞天"],[6,"破峡"],[7,"天之上"],[8,"长戈"],[9,"烟岚"],[10,"天地长歌"]]},{"id":"manuscript","n":"手稿","c":"cover-manuscript.webp","t":[[1,"第一页"],[2,"那年夏天"],[3,"未寄出的信"],[4,"雨后的街"],[5,"重逢"],[6,"慢慢长大"],[7,"独白"],[8,"远方来信"],[9,"时间的尽头"],[10,"最后一页"]]},{"id":"one-incense-one-lifetime","n":"一香一生","c":"cover-one-incense-one-lifetime.webp","t":[[1,"候·少年"],[2,"引·青年"],[3,"萦·盛年"],[4,"沉·中年"],[5,"知·知命"],[6,"安·暮年"]]}];
+const inputMode=document.documentElement;
+const english=()=> (window.parent!==window?window.parent.document.documentElement.lang:inputMode.lang).startsWith('en');
+const L=(zh,en)=>english()?en:zh;
+
+window.addEventListener('pointerdown',()=>{inputMode.dataset.input='pointer';},{capture:true,passive:true});
+window.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowLeft','ArrowRight','Escape'].includes(e.key))inputMode.dataset.input='keyboard';},{capture:true});
+const $=s=>document.getElementById(s), stage=$('stage'), detail=$('detail'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let idx=A.findIndex(a=>a.id==='echo'), pos=idx, target=idx, raf=0, drag=null, stopClick=0, opener=null, W=0, settled=true;
+const limit=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+const wrap=v=>((v%A.length)+A.length)%A.length;
+const ringDelta=v=>wrap(v+A.length/2)-A.length/2;
+const cards=A.map((a,i)=>{const b=document.createElement('button');b.type='button';b.className='disc-card';b.setAttribute('aria-label',L('查看'+a.n+'曲目','View tracks: '+a.n));const d=document.createElement('span');d.className='vinyl';d.setAttribute('aria-hidden','true');const s=document.createElement('span');s.className='sleeve';const im=document.createElement('img');im.alt='';im.draggable=false;im.loading=Math.abs(i-idx)<=2?'eager':'lazy';im.src='./'+a.c;s.append(im);b.append(d,s);b.onclick=()=>{if(performance.now()<stopClick)return;if(i===idx&&settled)openAlbum(b);else settle(pos+ringDelta(i-pos));};stage.append(b);return b;});
+const stride=()=>Math.min(W*.365,252);
+function render(){
+ const step=stride(),nearest=wrap(Math.round(pos));
+ cards.forEach((b,i)=>{
+  const delta=ringDelta(i-pos),d=Math.abs(delta),angle=limit(delta,-2.48,2.48)*.58;
+  if(d>=2.48){b.classList.remove('current');b.style.setProperty('--reveal','0%');b.style.visibility='hidden';b.style.pointerEvents='none';b.tabIndex=-1;return;}
+  const depth=(1-Math.cos(angle))*Math.min(W*1.7,1890);
+  const x=Math.sin(angle)/Math.sin(.58)*step*1.10;
+  const y=depth*.088;
+  b.style.transform=reduce.matches
+    ?'translate(-50%,-50%) translateX('+delta*step+'px) scale('+(1-Math.min(d,2)*.12)+')'
+    :'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+(-depth)+'px) rotateY('+(-angle*53)+'deg) scale('+(1-.205*(1-Math.exp(-d*d*.9)))+')';
+  b.style.opacity=String(Math.max(0,1-.82*(1-Math.exp(-d*d*1.34))-.18*Math.pow(d/2.48,4)));
+  b.style.setProperty('--shade',String(.24*(1-Math.exp(-d*d*1.7))));
+  b.style.visibility='visible';
+  b.style.zIndex=String(1000-Math.round(d*300));
+  b.style.pointerEvents=d>1.7||drag?'none':'';
+  b.classList.toggle('current',i===nearest&&settled);
+  b.style.setProperty('--reveal',i===nearest&&settled?'24%':'0%');
+  b.tabIndex=i===nearest&&settled?0:-1;
+ });
+}
+const samples={echo:'./vinyl-echo-opening-preview.mp3','this-human-world':'./vinyl-this-human-world-preview.mp3',origin:'./vinyl-origin-preview.mp3','great-wilderness':'./vinyl-great-wilderness-preview.mp3','flourishing-age':'./vinyl-flourishing-age-preview.mp3','undimmed':'./vinyl-undimmed-preview.mp3','unresolved':'./vinyl-unresolved-preview.mp3','chromatic-atlas':'./vinyl-chromatic-atlas-preview.mp3','beyond-the-mountain':'./vinyl-beyond-the-mountain-preview.mp3','another-era':'./vinyl-another-era-preview.mp3','olivias-magic':'./vinyl-olivias-magic-preview.mp3','guan-shan-he':'./vinyl-guan-shan-he-preview.mp3','manuscript':'./vinyl-manuscript-preview.mp3','one-incense-one-lifetime':'./vinyl-one-incense-one-lifetime-preview.mp3'};
+const sample=$('sample'), sound=$('sound');
+let soundOn=false, activeSample='', playRequest=0, fadeTimer=0, volumeFrame=0;
+let ctx=null, gain=null, ramp=null;
+function armAudio(){
+ if(!ctx&& (window.AudioContext||window.webkitAudioContext)){
+  try{
+   const Context=window.AudioContext||window.webkitAudioContext, next=new Context();
+   const volume=next.createGain();volume.gain.value=0;volume.connect(next.destination);
+   next.createMediaElementSource(sample).connect(volume);ctx=next;gain=volume;
+  }catch{}
+ }
+ if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
+}
+const easeVolume=t=>(1-Math.cos(Math.PI*t))*.5;
+function fadeTo(level,seconds){
+ if(gain){
+  const now=ctx.currentTime;
+  const current=ramp? ramp.from+(ramp.to-ramp.from)*easeVolume(limit((now-ramp.start)/Math.max(ramp.seconds,.001),0,1)):gain.gain.value;
+  gain.gain.cancelScheduledValues(now);gain.gain.setValueAtTime(seconds?current:level,now);
+  if(seconds)for(let i=1;i<=16;i++){const f=i/16;gain.gain.linearRampToValueAtTime(current+(level-current)*easeVolume(f),now+seconds*f);}
+  ramp={from:seconds?current:level,to:level,start:now,seconds};
+ }else{
+  cancelAnimationFrame(volumeFrame);
+  const current=sample.volume,start=performance.now();
+  if(!seconds){sample.volume=level;return;}
+  const step=now=>{const f=limit((now-start)/(seconds*1000),0,1);sample.volume=current+(level-current)*easeVolume(f);if(f<1)volumeFrame=requestAnimationFrame(step);};
+  volumeFrame=requestAnimationFrame(step);
+ }
+}
+function setSoundLabel(on){soundOn=on;sound.setAttribute('aria-pressed',String(on));sound.textContent=on?L('静音','Mute'):L('开启声音','Enable sound');}
+function clearSample(){
+ sample.pause();if(activeSample){sample.removeAttribute('src');sample.load();activeSample='';}
+}
+function playCurrent(){
+ const next=soundOn?(samples[A[idx].id]||''):'';
+ const request=++playRequest;
+ clearTimeout(fadeTimer);
+ if(activeSample&&activeSample===next&&!sample.paused&&!sample.ended){
+  fadeTo(1,1.55);return;
+ }
+ const start=()=>{
+  if(request!==playRequest)return;
+  if(!next){clearSample();return;}
+  if(activeSample===next&&sample.ended)sample.currentTime=0;
+  if(activeSample!==next){clearSample();activeSample=next;sample.src=next;}
+  fadeTo(0,0);
+  sample.play().then(()=>{
+   if(request===playRequest)fadeTo(1,1.55);
+  }).catch(()=>{
+   if(request===playRequest){setSoundLabel(false);clearSample();}
+  });
+ };
+ if(activeSample&&!sample.paused&&!sample.ended){
+  const tail=soundOn?1.08:.18;
+  fadeTo(0,tail);fadeTimer=setTimeout(start,Math.ceil(tail*1000)+24);
+ }else start();
+}
+sound.addEventListener('click',()=>{if(!soundOn)armAudio();setSoundLabel(!soundOn);playCurrent();});
+function announce(){const a=A[idx];$('name').textContent=a.n;$('status').textContent=(idx+1)+' / '+A.length+' · '+a.t.length+L(' 首',' tracks');playCurrent();}
+function glide(from,to,speed,elapsed){
+ const d=from-to, omega=10.6;
+ const v=d===0?0:Math.sign(-d)*limit(speed*Math.sign(-d),0,omega*Math.abs(d)*.82);
+ return to+(d+(v+omega*d)*elapsed)*Math.exp(-omega*elapsed);
+}
+function settle(next,velocity=0){
+ target=Math.round(next);cancelAnimationFrame(raf);
+ const from=pos;settled=false;
+ if(reduce.matches||Math.abs(target-from)<.004){pos=idx=target=wrap(target);settled=true;render();announce();return;}
+ const start=performance.now();
+ function tick(now){
+  const elapsed=Math.max(0,(now-start)/1000);
+  pos=glide(from,target,velocity,elapsed);
+  if(elapsed>=.83||Math.abs(pos-target)<.006){
+   pos=idx=target=wrap(target);settled=true;render();announce();return;
+  }
+  render();raf=requestAnimationFrame(tick);
+ }
+ render();raf=requestAnimationFrame(tick);
+}
+function measure(){W=stage.clientWidth;render();}new ResizeObserver(measure).observe(stage);measure();announce();
+stage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:pos,lastX:e.clientX,t:performance.now(),v:0,move:false};});
+stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.move){if(Math.abs(dx)<6||Math.abs(e.clientY-drag.y)>Math.abs(dx))return;cancelAnimationFrame(raf);drag.from=pos;drag.move=true;settled=false;stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');}const step=stride(),raw=drag.from-dx/step,t=performance.now();drag.v=drag.v*.45+(-1000*(e.clientX-drag.lastX)/step/Math.max(10,t-drag.t))*.55;drag.lastX=e.clientX;drag.t=t;pos=raw;cancelAnimationFrame(raf);raf=requestAnimationFrame(render);});
+function up(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;stage.classList.remove('dragging');if(!d.move)return;stopClick=performance.now()+70;const v=cancel||performance.now()-d.t>95?0:limit(d.v,-11,11);const extra=reduce.matches?0:limit(v*.19,-1.8,1.8);settle(pos+extra,v);}
+stage.addEventListener('pointerup',upEvent=>up(upEvent));stage.addEventListener('pointercancel',event=>up(event,true));
+function advance(n){settle(target+n);} $('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);}});
+function openAlbum(el){if(!settled)return;opener=el;const a=A[idx];$('dialogTitle').textContent=a.n;$('list').replaceChildren(...a.t.map(([p,t])=>{const li=document.createElement('li'),span=document.createElement('span');span.textContent=String(p).padStart(2,'0');li.append(span,document.createTextNode(t));return li;}));detail.scrollTop=0;detail.showModal();}
+$('open').onclick=()=>openAlbum($('open'));$('all').onclick=()=>{opener=$('all');$('dialogTitle').textContent=L('全部专辑','All albums');$('list').replaceChildren(...A.map((a,i)=>{const li=document.createElement('li');li.className='list-choice';const b=document.createElement('button');b.type='button';b.textContent=a.n;b.onclick=()=>{detail.close();settle(pos+ringDelta(i-pos));};li.append(b);return li;}));detail.scrollTop=0;detail.showModal();};detail.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+function updateLayout(){
+ document.getElementById('shelf-hint').textContent=L('左右轻拨，点正中的唱片看曲目','Swipe to browse. Select the center record to see its tracks.');
+ $('prev').setAttribute('aria-label',L('上一张','Previous album'));$('next').setAttribute('aria-label',L('下一张','Next album'));
+ $('open').textContent=L('查看曲目','View tracks');$('all').textContent=L('全部专辑','All albums');
+ stage.setAttribute('aria-label',L('立体唱片架，可使用左右方向键','Record shelf. Use the left and right arrow keys.'));
+ detail.querySelector('button').setAttribute('aria-label',L('关闭','Close'));
+ cards.forEach((b,i)=>b.setAttribute('aria-label',L('查看'+A[i].n+'曲目','View tracks: '+A[i].n)));
+ const a=A[idx];$('status').textContent=(idx+1)+' / '+A.length+' · '+a.t.length+L(' 首',' tracks');
+ setSoundLabel(soundOn);
+}
+if(window.parent!==window&&window.frameElement){
+ const height=()=>{const frame=window.frameElement;const h=Math.ceil(document.body.getBoundingClientRect().height);if(frame&&h>0&&frame.style.height!==h+'px')frame.style.height=h+'px';};
+ new ResizeObserver(height).observe(document.body);
+ new MutationObserver(updateLayout).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+updateLayout();
+</script></html>
