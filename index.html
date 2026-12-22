@@ -1,8 +1,25 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="昀赫 YUN H 音乐官网。浏览专辑、曲目与艺术家介绍。"><meta name="theme-color" content="#080808">
-<title>昀赫 YUN H · 音乐官网</title><link rel="icon" type="image/png" sizes="64x64" href="./yunh-favicon.png">
+<meta name="description" content="把旧故事，唱成新歌。14 张专辑、286 首单曲，听见中式器乐与电子声响的相遇。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YUN H AI SOUND LAB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://stargaze.asia/">
+<meta property="og:title" content="昀赫 · YUN H AI SOUND LAB">
+<meta property="og:description" content="把旧故事，唱成新歌。14 张专辑、286 首单曲，听见中式器乐与电子声响的相遇。">
+<meta property="og:image" content="https://stargaze.asia/yunh-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="360">
+<meta property="og:image:height" content="360">
+<meta property="og:image:alt" content="昀赫 YUN H AI SOUND LAB 圆形徽标">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="昀赫 · YUN H AI SOUND LAB">
+<meta name="twitter:description" content="把旧故事，唱成新歌。14 张专辑、286 首单曲，听见中式器乐与电子声响的相遇。">
+<meta name="twitter:image" content="https://stargaze.asia/yunh-share.png">
+<meta name="twitter:image:alt" content="YUN H AI SOUND LAB logo">
+<meta name="theme-color" content="#080808">
+<title>昀赫 · YUN H AI SOUND LAB</title><link rel="icon" type="image/png" sizes="64x64" href="./yunh-favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="昀赫音乐">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..700&amp;display=swap" media="print" onload="this.media='all'">
@@ -463,7 +480,7 @@ function openAlbum(id){
  $('album-dialog').scrollTop=0; $('close-album').focus({preventScroll:true});
 }
 function render(){
- document.documentElement.lang=S('zh-CN','en');document.title=S('昀赫 YUN H · 音乐官网','YUN H · Official Music Site');
+ document.documentElement.lang=S('zh-CN','en');document.title=S('昀赫 · YUN H AI SOUND LAB','YUN H AI SOUND LAB');
  for(const e of document.querySelectorAll('[data-zh][data-en]'))e.textContent=e.dataset[lang];
  for(const e of document.querySelectorAll('[data-label-zh]')){const label=lang==='en'?e.dataset.labelEn:e.dataset.labelZh;e.setAttribute('aria-label',label);e.title=label;}
  $('lang').textContent=S('EN','中');$('lang').setAttribute('aria-label',S('Switch to English','切换至中文'));
