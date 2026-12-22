@@ -221,10 +221,10 @@ html:lang(en) .noir-wordmark,html:lang(zh-CN) .noir-name-en{display:none}
 .film h2{font-size:clamp(45px,6.3vw,87px);font-weight:590;letter-spacing:-.065em;margin:8px 0}
 .film-description{color:#c3c5c4;font-size:clamp(15px,1.6vw,19px);line-height:1.5}
 .film-tile{display:block;border:0;border-radius:0;aspect-ratio:auto;overflow:visible;box-shadow:none;background:none;color:#e0e2e1}
-.film-tile img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;transform:none;transition:filter .3s ease;outline:1px solid #ffffff1a;outline-offset:-1px}
-.film-meta{display:flex;min-height:46px;padding:3px 0;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;color:#aeb2b1;font-size:12px;font-variant-numeric:tabular-nums}
+.film-tile img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;transform:none;background:var(--page);outline:none}
+.film-meta{display:flex;min-height:46px;padding:3px 0;align-items:center;justify-content:space-between;background:transparent;border:0;color:#aeb2b1;font-size:12px;font-variant-numeric:tabular-nums}
 .film-action{display:inline-flex;align-items:center;gap:7px;color:#e4e5e2}
-@media(hover:hover) and (pointer:fine){.film-tile:hover img{transform:none;filter:brightness(1.13)}.film-tile:hover .film-action{color:#e5c794}}
+@media(hover:hover) and (pointer:fine){.film-tile:hover img{transform:none}.film-tile:hover .film-action{color:#e5c794}}
 .featured{background:#111413;color:#f1f0ee;border-top:1px solid #ffffff10}
 .featured .eyebrow{color:#af9c77}.featured-lede{color:#cccfcc}.featured-cta{border-color:#ffffff3b;color:#efefec}.featured-cta:hover{color:#ebce99;border-color:#e0ba7b}
 .featured-art{background:#1b1f1e;border-color:#ffffff13;box-shadow:none}
@@ -276,7 +276,10 @@ html:lang(zh-CN) .about .bio #bio-text{max-width:35em;line-height:1.88}
 html,body,.hero,.featured,.shelf,.film,.about,.platforms,.site-footer,#official-vinyl{background:var(--page);color:var(--ink)}
 .topbar{background:#080808ed;color:var(--ink);border-color:var(--rule)}
 .hero::before{background:none}
-.featured,.shelf,.film,.about,.platforms,.site-footer,.footer-connect{border-color:var(--rule)}
+.featured,.shelf,.about,.platforms,.site-footer,.footer-connect{border-color:var(--rule)}
+#albums{border-bottom:0}
+#brand-film{background:var(--page);border:0;color-scheme:dark}
+#film-dialog,#pulse-video{background:var(--page);color-scheme:dark}
 .featured .eyebrow,.archive-kicker,.platform-group h3{color:var(--accent)}
 .footer-connect h2,.platforms h2,.section-head h2,.featured h2{color:var(--ink)}
 .footer-note,.platform-note,#catalog-summary,.featured-lede{color:#bdbcb7}
@@ -287,7 +290,7 @@ html,body,.hero,.featured,.shelf,.film,.about,.platforms,.site-footer,#official-
 .foot-icon.is-pending{color:#a5a4a0;border-color:#ffffff29;background:transparent}
 .foot-icon:not(.is-pending):hover{background:#28231c;color:#f3d4a0;border-color:#c9af7a}
 :where(a,button,summary):focus-visible{outline:2px solid #d0b68a;outline-offset:4px}
-dialog,.album-toolbar,#film-dialog{background:#101010;color:var(--ink)}
+dialog,.album-toolbar{background:#101010;color:var(--ink)}
 .album-toolbar button:hover{background:#303030}
 .track,.track-row,.album-track{border-color:var(--rule)}
 .skip{background:#181818;color:var(--ink)}
