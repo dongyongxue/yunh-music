@@ -357,6 +357,9 @@ html:lang(en) #featured h2{font-size:clamp(40px,5.6vw,80px)}
 .release-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;color:#aaa8a1;font-size:.82rem;letter-spacing:.055em;margin:0 0 15px}
 .release-meta>span[aria-hidden]{color:var(--accent)}
 @media(max-width:630px){#featured .featured-art{width:min(100%,420px);margin-inline:auto}}
+/* Seamless transition from portrait to latest album. */
+#featured{border-top:0}
+.hero-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent calc(100% - 64px),var(--page) 100%)}
 </style>
 <script defer src="./catalog.js?v=ca6355d"></script>
 </head><body>
