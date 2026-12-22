@@ -360,16 +360,21 @@ html:lang(en) #featured h2{font-size:clamp(40px,5.6vw,80px)}
 /* Seamless transition from portrait to latest album. */
 #featured{border-top:0}
 .hero-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent calc(100% - 64px),var(--page) 100%)}
+/* The English signature occupies the same slot as the Chinese brush mark. */
+html:lang(en) .hero #title{font-size:initial;margin:18px 0 17px;line-height:1;letter-spacing:0}
+html:lang(en) .noir-name-en{display:block;position:relative;width:clamp(132px,15.333vw,222.667px);aspect-ratio:997/357;overflow:hidden}
+.noir-name-en img{position:absolute;max-width:none;width:120%;height:auto;left:48%;top:50%;transform:translate(-50%,-50%);filter:url(#yunh-en-signature)}
+@media(max-width:730px){html:lang(en) .noir-name-en{width:clamp(105.333px,28.667vw,146px)}}
 </style>
 <script defer src="./catalog.js?v=ca6355d"></script>
 </head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="yunh-mark-fine" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="erode" radius="0.48"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="yunh-mark-fine" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="erode" radius="0.48"/></filter><filter id="yunh-en-signature" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .25 .8 .09 0 -.10" result="stroke"/><feFlood flood-color="#e5d7b9" result="gold"/><feComposite in="gold" in2="stroke" operator="in"/></filter></defs></svg>
 <a class="skip" href="#albums">跳到专辑 / Skip to albums</a>
 <header class="topbar"><div class="wrap nav"><a href="#top" class="brand" aria-label="YUN H AI SOUND LAB"><img src="./yunh-logo.webp" width="32" height="32" alt=""><span class="brand-wordmark">YUN H AI SOUND LAB</span></a>
 <nav aria-label="主导航"><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
 <main id="top">
 <section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow" data-zh="第一观测者 · 虚拟音乐人" data-en="THE FIRST OBSERVER · VIRTUAL ARTIST">第一观测者 · 虚拟音乐人</p><h1 id="title"><img class="noir-wordmark" src="./yunh-noir-mark.webp" width="997" height="357" alt="昀赫"><span class="noir-name-en">YUN H</span></h1>
+<div class="hero-copy"><p class="eyebrow" data-zh="第一观测者 · 虚拟音乐人" data-en="THE FIRST OBSERVER · VIRTUAL ARTIST">第一观测者 · 虚拟音乐人</p><h1 id="title"><img class="noir-wordmark" src="./yunh-noir-mark.webp" width="997" height="357" alt="昀赫"><span class="noir-name-en"><img src="./yunh-english-signature.png" width="1774" height="887" alt="YUN H"></span></h1>
 <p class="slogan" data-zh="把旧故事，唱成新歌。" data-en="Old stories, sung anew.">把旧故事，唱成新歌。</p>
 <div class="hero-actions">
 <a class="hero-albums-link" href="#albums"><span data-zh="浏览专辑" data-en="Explore albums">浏览专辑</span><span aria-hidden="true">↘</span></a>
