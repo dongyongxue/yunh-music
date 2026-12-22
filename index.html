@@ -306,7 +306,9 @@ html,body,.hero,.featured,.shelf,.film,.about,.platforms,.site-footer,#official-
 .film-frame{position:relative;aspect-ratio:16/9;background:var(--page)}
 #pulse-video{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:var(--page);color-scheme:dark;border-radius:4px}
 .film-start{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--ink)}
-.film-start[hidden]{display:none}
+.film-start[hidden],#film-endframe[hidden]{display:none}
+#film-endframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4px}
+.film-frame.is-ended #pulse-video{visibility:hidden}
 .film-start span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#080808bc;transition:background .2s}
 .film-start:hover span{background:#252525}
 #play-film-text{padding:0;min-height:44px;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -389,15 +391,16 @@ html:lang(en) #featured h2{font-size:clamp(40px,5.6vw,80px)}
 <section id="brand-film" class="film" aria-labelledby="film-title"><div class="wrap film-grid">
   <div class="film-copy" data-enter>
     <p class="eyebrow" data-zh="品牌短片 / 01" data-en="BRAND FILM / 01">品牌短片 / 01</p>
-    <h2 id="film-title">PULSE</h2>
+    <h2 id="film-title">YUN H</h2>
     <p class="film-description" data-zh="让声音有形。" data-en="Sound takes shape.">让声音有形。</p>
   </div>
   <div class="film-tile" data-enter data-step="1">
     <div class="film-frame">
-      <video id="pulse-video" preload="none" playsinline tabindex="0" aria-label="PULSE" poster="./yunh-pulse-editorial.webp" src="./yunh-pulse.mp4"></video>
-      <button class="film-start" id="open-film" type="button" aria-controls="pulse-video" aria-label="播放 PULSE 品牌片" data-label-zh="播放 PULSE 品牌片" data-label-en="Play the PULSE brand film"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
+      <video id="pulse-video" preload="none" playsinline tabindex="0" aria-label="YUN H AI SOUND LAB" poster="./yunh-lab-endframe.webp" src="./yunh-lab-film.mp4"></video>
+      <button class="film-start" id="open-film" type="button" aria-controls="pulse-video" aria-label="播放昀赫品牌短片" data-label-zh="播放昀赫品牌短片" data-label-en="Play the YUN H brand film"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
+      <img class="film-endframe" id="film-endframe" src="./yunh-lab-endframe.webp" alt="YUN H AI SOUND LAB" width="1280" height="720" hidden>
     </div>
-    <div class="film-meta"><button type="button" class="film-action" id="play-film-text" aria-controls="pulse-video"><span data-zh="播放短片" data-en="Play film">播放短片</span></button><span>00:22</span></div>
+    <div class="film-meta"><button type="button" class="film-action" id="play-film-text" aria-controls="pulse-video"><span data-zh="播放短片" data-en="Play film">播放短片</span></button><span>00:15</span></div>
   </div>
 </div></section>
 <section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio" data-enter>
@@ -509,6 +512,11 @@ function start(event){
 }
 cover.addEventListener('click',start);
 label.addEventListener('click',start);
+player.addEventListener('ended',()=>{
+  player.controls=false;
+  player.closest('.film-frame').classList.add('is-ended');
+  document.getElementById('film-endframe').hidden=false;
+});
 })();
 </script>
 <script>
