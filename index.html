@@ -365,18 +365,17 @@ html:lang(en) .hero #title{font-size:initial;margin:18px 0 17px;line-height:1;le
 html:lang(en) .noir-name-en{display:block;position:relative;width:clamp(132px,15.333vw,222.667px);aspect-ratio:997/357;overflow:hidden}
 .noir-name-en img{position:absolute;max-width:none;width:120%;height:auto;left:48%;top:50%;transform:translate(-50%,-50%);filter:url(#yunh-en-signature)}
 @media(max-width:730px){html:lang(en) .noir-name-en{width:clamp(105.333px,28.667vw,146px)}}
-/* Portrait refinement: quiet highlights and a little more room on small screens. */
-.hero-frame #portrait{filter:brightness(.83) contrast(.94) saturate(.80)}
+/* Keep the original portrait plate intact: no artificial edge fade or inset crop. */
+.hero-frame #portrait{filter:brightness(.83) saturate(.80)}
+.hero-frame::after{content:none}
 .noir-wordmark{filter:url(#yunh-mark-fine) brightness(1.17) saturate(.94)}
 .noir-name-en img{filter:url(#yunh-en-signature) brightness(1.07)}
 @media(max-width:730px){
-  .hero-frame #portrait,.hero-frame .observer-overlay img{transform:scale(.9);transform-origin:50% 15%}
-  .hero-frame #portrait{
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 86%,transparent);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 86%,transparent);
-    mask-composite:intersect
-  }
+  .hero-frame #portrait,.hero-frame .observer-overlay img{transform:none;object-position:center}
+}
+@media(max-width:530px) and (orientation:portrait){
+  .hero-grid{min-height:calc(100vw * 1.776833)}
+  .hero-frame #portrait,.hero-frame .observer-overlay img{object-fit:contain}
 }
 </style>
 <script defer src="./catalog.js?v=ca6355d"></script>
