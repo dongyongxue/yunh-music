@@ -377,6 +377,13 @@ html:lang(en) .noir-name-en{display:block;position:relative;width:clamp(132px,15
   .hero-grid{min-height:calc(100vw * 1.776833)}
   .hero-frame #portrait,.hero-frame .observer-overlay img{object-fit:contain}
 }
+
+/* CHR-001: motion plate uses precisely the same geometry as the still and data overlay. */
+.hero-frame #portrait-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;filter:brightness(.83) saturate(.80);transform:translate3d(0,var(--portrait-shift,0px),0) scale(var(--portrait-scale,1.045));pointer-events:none;opacity:0;transition:opacity .25s ease}
+.hero-frame #portrait-loop.is-playing{opacity:1}
+@media(max-width:730px){.hero-frame #portrait-loop{transform:none;object-position:center}}
+@media(max-width:530px) and (orientation:portrait){.hero-frame #portrait-loop{object-fit:contain}}
+@media(prefers-reduced-motion:reduce){.hero-frame #portrait-loop{display:none!important;transform:none}}
 </style>
 <script defer src="./catalog.js?v=ca6355d"></script>
 </head><body>
@@ -392,7 +399,7 @@ html:lang(en) .noir-name-en{display:block;position:relative;width:clamp(132px,15
 <a class="hero-albums-link" href="#albums"><span data-zh="浏览专辑" data-en="Explore albums">浏览专辑</span><span aria-hidden="true">↘</span></a>
 <a href="#brand-film" class="hero-film-link"><span data-zh="观看品牌片" data-en="Watch the film">观看品牌片</span><span aria-hidden="true">↘</span></a>
 </div></div>
-<figure class="hero-frame"><picture><source media="(max-width:730px)" srcset="./yunh-mobile-chr001.webp"><img src="./yunh-hero-chr001.webp" width="1920" height="819" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></picture><picture class="observer-overlay" aria-hidden="true"><source media="(max-width:730px)" srcset="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22941%22%20height%3D%221672%22%20viewBox%3D%220%200%20941%201672%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b0b9bb%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.68%22%3E%3Cpath%20d%3D%22M280%20616h26%20M385%20616h23%20M268%20628h-31l-49%2055h-68%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22683%22%20r%3D%223%22%20fill%3D%22%23bc9859%22%20opacity%3D%22.70%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22719%22%20fill%3D%22%23bac4c4%22%20opacity%3D%22.75%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20letter-spacing%3D%223%22%3ECHR-001%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aeb8ba%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.27%22%3E%3Cpath%20d%3D%22M730%20542h24l18-18h39%20M679%20821h20l19%2020h64%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2217%22%20letter-spacing%3D%222%22%20fill%3D%22%23adb6b8%22%20opacity%3D%22.35%22%3E%3Ctext%20x%3D%22772%22%20y%3D%22514%22%3EOPT%3C%2Ftext%3E%3Ctext%20x%3D%22718%22%20y%3D%22863%22%3ESYNC%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221920%22%20height%3D%22819%22%20viewBox%3D%220%200%201920%20819%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b0b9bb%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.69%22%3E%3Cpath%20d%3D%22M1303%20372h22%20M1373%20372h16%20M1290%20380h-51l-42%2041h-158%20M1021%20421h7%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%221197%22%20cy%3D%22421%22%20r%3D%222.6%22%20fill%3D%22%23bc9859%22%20opacity%3D%22.70%22%2F%3E%3Ctext%20x%3D%221039%22%20y%3D%22444%22%20fill%3D%22%23bac4c4%22%20opacity%3D%22.75%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20letter-spacing%3D%222.2%22%3ECHR-001%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aeb8ba%22%20stroke-width%3D%221.0%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.27%22%3E%3Cpath%20d%3D%22M1634%20332h18l16-13h36%20M1567%20507h18l18%2017h58%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20letter-spacing%3D%222%22%20fill%3D%22%23adb6b8%22%20opacity%3D%22.35%22%3E%3Ctext%20x%3D%221668%22%20y%3D%22311%22%3EOPT%3C%2Ftext%3E%3Ctext%20x%3D%221603%22%20y%3D%22541%22%3ESYNC%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" decoding="async" alt=""></picture></figure><a class="hero-index" href="#featured"><span class="hero-index-line" aria-hidden="true"></span><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">向下探索</span></a>
+<figure class="hero-frame"><picture><source media="(max-width:730px)" srcset="./yunh-mobile-chr001.webp"><img src="./yunh-hero-chr001.webp" width="1920" height="819" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></picture><video id="portrait-loop" muted autoplay playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><picture class="observer-overlay" aria-hidden="true"><source media="(max-width:730px)" srcset="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22941%22%20height%3D%221672%22%20viewBox%3D%220%200%20941%201672%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b0b9bb%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.68%22%3E%3Cpath%20d%3D%22M280%20616h26%20M385%20616h23%20M268%20628h-31l-49%2055h-68%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22683%22%20r%3D%223%22%20fill%3D%22%23bc9859%22%20opacity%3D%22.70%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22719%22%20fill%3D%22%23bac4c4%22%20opacity%3D%22.75%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20letter-spacing%3D%223%22%3ECHR-001%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aeb8ba%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.27%22%3E%3Cpath%20d%3D%22M730%20542h24l18-18h39%20M679%20821h20l19%2020h64%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2217%22%20letter-spacing%3D%222%22%20fill%3D%22%23adb6b8%22%20opacity%3D%22.35%22%3E%3Ctext%20x%3D%22772%22%20y%3D%22514%22%3EOPT%3C%2Ftext%3E%3Ctext%20x%3D%22718%22%20y%3D%22863%22%3ESYNC%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221920%22%20height%3D%22819%22%20viewBox%3D%220%200%201920%20819%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b0b9bb%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.69%22%3E%3Cpath%20d%3D%22M1303%20372h22%20M1373%20372h16%20M1290%20380h-51l-42%2041h-158%20M1021%20421h7%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%221197%22%20cy%3D%22421%22%20r%3D%222.6%22%20fill%3D%22%23bc9859%22%20opacity%3D%22.70%22%2F%3E%3Ctext%20x%3D%221039%22%20y%3D%22444%22%20fill%3D%22%23bac4c4%22%20opacity%3D%22.75%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20letter-spacing%3D%222.2%22%3ECHR-001%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aeb8ba%22%20stroke-width%3D%221.0%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.27%22%3E%3Cpath%20d%3D%22M1634%20332h18l16-13h36%20M1567%20507h18l18%2017h58%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20letter-spacing%3D%222%22%20fill%3D%22%23adb6b8%22%20opacity%3D%22.35%22%3E%3Ctext%20x%3D%221668%22%20y%3D%22311%22%3EOPT%3C%2Ftext%3E%3Ctext%20x%3D%221603%22%20y%3D%22541%22%3ESYNC%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" decoding="async" alt=""></picture></figure><a class="hero-index" href="#featured"><span class="hero-index-line" aria-hidden="true"></span><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">向下探索</span></a>
 </div></section>
 <section id="featured" class="featured" aria-labelledby="featured-title"><div class="wrap featured-grid">
 <div class="featured-art" data-enter><span class="release-vinyl" aria-hidden="true"></span><img src="./cover-one-incense-one-lifetime.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div>
@@ -594,6 +601,25 @@ player.addEventListener('ended',()=>{
 b.addEventListener('click',()=>{img.alt=document.documentElement.lang==='en'?img.dataset.altEn:img.dataset.altZh;if(!d.open)d.showModal();});
 d.addEventListener('click',e=>{if(e.target===d)d.close();});
 d.addEventListener('close',()=>b.focus({preventScroll:true}));
+})();
+</script>
+
+<script>
+(()=>{const video=document.getElementById('portrait-loop');if(!video)return;
+const mobile=matchMedia('(max-width:730px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let active=true,current='';
+function sync(){
+ if(reduced.matches||navigator.connection?.saveData){video.pause();video.classList.remove('is-playing');return;}
+ const src=mobile.matches?'./YUNH-CHR001-mobile-loop.mp4':'./YUNH-CHR001-desktop-loop.mp4';
+ if(current!==src){video.classList.remove('is-playing');current=src;video.src=src;video.load();}
+ if(active&&!document.hidden){video.muted=true;video.play().catch(()=>video.classList.remove('is-playing'));}else video.pause();
+}
+video.addEventListener('playing',()=>video.classList.add('is-playing'));
+video.addEventListener('error',()=>video.classList.remove('is-playing'));
+for(const m of [mobile,reduced]){if(m.addEventListener)m.addEventListener('change',sync);else m.addListener(sync);}
+document.addEventListener('visibilitychange',sync);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync();},{threshold:0.05}).observe(video.parentElement);
+sync();
 })();
 </script>
 </body></html>
