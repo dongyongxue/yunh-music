@@ -437,12 +437,12 @@ html:lang(zh-CN) .artist-heading h2{letter-spacing:.01em}
 .artist-card:focus-visible{outline:3px solid #65656d;outline-offset:4px}
 .artist-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #15152229}
 .artist-portrait{aspect-ratio:4/5;position:relative;overflow:hidden;background:#1f2026}
-.artist-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .5s cubic-bezier(.25,.85,.3,1)}
-.artist-card:hover .artist-portrait img{transform:scale(1.035)}
+.artist-portrait > img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .5s cubic-bezier(.25,.85,.3,1)}
+.artist-card:hover .artist-portrait > img{transform:scale(1.035)}
 .artist-portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#10111677,transparent 28%)}
-.artist-xingyin .artist-portrait img{object-position:50% 25%}
-.artist-atlas07 .artist-portrait img{object-position:center}
-.artist-jiangyi .artist-portrait img{object-position:50% 20%}
+.artist-xingyin .artist-portrait > img{object-position:50% 25%}
+.artist-atlas07 .artist-portrait > img{object-position:center}
+.artist-jiangyi .artist-portrait > img{object-position:50% 20%}
 .artist-caption{padding:clamp(16px,2.15vw,26px);padding-top:clamp(15px,1.8vw,22px);flex:1;border-top:1px solid #ffffff14}
 .artist-no{display:block;font-size:9px;letter-spacing:.13em;color:#b4b2b9;white-space:nowrap}
 .artist-name{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
@@ -461,7 +461,7 @@ html:lang(en) .artist-atlas07 .artist-name h3{font-size:clamp(20px,2.6vw,32px)}
 .artist-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none;scroll-padding:0;margin:0;padding:0;align-items:stretch;outline:none}
 .artist-track::-webkit-scrollbar{display:none}
 .artist-card{flex:0 0 100%;width:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;border:0;box-shadow:none}
-.artist-card:hover{transform:none}.artist-card:hover .artist-portrait img{transform:none}
+.artist-card:hover{transform:none}.artist-card:hover .artist-portrait > img{transform:none}
 .artist-portrait{aspect-ratio:4/5}
 .artist-caption{padding:20px 21px}.artist-name h3{font-size:40px}.artist-tag{font-size:13px;margin-top:12px}
 html:lang(en) .artist-name h3{font-size:34px}
@@ -473,7 +473,27 @@ html:lang(en) .artist-name h3{font-size:34px}
 .artist-progress span:first-child{font-weight:740;color:#1a191c}
 }
 @media(max-width:380px){.topbar .nav nav{gap:7px;font-size:11px}.topbar .brand img{width:26px;height:26px}.topbar .brand-wordmark{font-size:9px;letter-spacing:.02em}.topbar .nav{width:calc(100% - 24px)}}
-@media(prefers-reduced-motion:reduce){.artist-card,.artist-portrait img{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.artist-card,.artist-portrait > img{transition:none!important}}
+
+/* Front-cover label typography; artist signatures stay on the artist portraits only. */
+html:lang(zh-CN) .hero #title.label-hero-title{font-size:clamp(58px,7.5vw,108px);line-height:1.05;margin:19px 0 16px;font-weight:650;letter-spacing:.025em;color:#f4efdf}
+html:lang(en) .hero #title.label-hero-title{font-size:clamp(50px,6.1vw,88px);line-height:.99;margin:19px 0 16px;font-weight:700;letter-spacing:-.055em;max-width:8.8ch;color:#f4efdf;text-wrap:balance}
+.artist-portrait::after{z-index:1;background:linear-gradient(0deg,#111219d9 0%,#10111685 20%,transparent 47%)}
+.artist-signature{position:absolute;left:7%;bottom:5%;z-index:2;display:flex;align-items:flex-start;flex-direction:column;gap:2px;max-width:85%;pointer-events:none;color:#f9eacf;text-shadow:0 1px 9px #000b;line-height:1.05}
+.artist-signature .sig-cn{font-family:"Kaiti SC",STKaiti,KaiTi,"Noto Serif CJK SC",serif;font-size:clamp(22px,2.9vw,40px);font-weight:600;letter-spacing:.08em}
+.artist-signature .sig-en{font-family:"Snell Roundhand","Segoe Script","Bradley Hand","URW Chancery L",cursive;font-size:clamp(24px,3vw,42px);font-style:italic;letter-spacing:-.03em;line-height:1.12;font-weight:500}
+.artist-signature.sig-yunhe{width:66%;gap:4px}
+.artist-signature .sig-zh-mark{width:73%;height:auto;max-height:45px;object-fit:contain;object-position:left center}
+.artist-signature .sig-en-mark{width:100%;height:auto;max-height:50px;object-fit:contain;object-position:left center;filter:url(#yunh-en-signature) brightness(1.12)}
+.artist-signature.sig-lyra{color:#e9effb;transform:rotate(-4deg);transform-origin:left bottom}
+.artist-signature.sig-lyra .sig-en{font-style:italic;font-family:"Snell Roundhand","Segoe Script","Bradley Hand","URW Chancery L",cursive;font-size:clamp(33px,4.1vw,58px)}
+.artist-signature.sig-jiangyi{color:#ffe0bc;transform:rotate(-2deg);transform-origin:left bottom}
+.artist-signature.sig-jiangyi .sig-en{font-size:clamp(21px,2.7vw,36px)}
+.artist-signature.sig-atlas07 .sig-cn{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(16px,1.8vw,26px);letter-spacing:.10em;font-weight:600}
+.artist-signature.sig-atlas07 .sig-en{font-family:ui-monospace,SFMono-Regular,"Roboto Mono",monospace;font-style:normal;font-weight:650;font-size:clamp(19px,2.5vw,34px);letter-spacing:-.07em}
+@media(max-width:900px){.artist-signature{left:8%;bottom:5.5%}.artist-signature .sig-cn{font-size:34px}.artist-signature .sig-en{font-size:43px}.artist-signature.sig-lyra .sig-en{font-size:54px}.artist-signature.sig-jiangyi .sig-en{font-size:38px}.artist-signature.sig-yunhe .sig-zh-mark{max-height:69px}.artist-signature.sig-yunhe .sig-en-mark{max-height:68px}.artist-signature.sig-atlas07 .sig-cn{font-size:24px}.artist-signature.sig-atlas07 .sig-en{font-size:34px}}
+@media(max-width:730px){html:lang(zh-CN) .hero #title.label-hero-title{font-size:clamp(44px,10vw,74px);margin:13px 0 11px}html:lang(en) .hero #title.label-hero-title{font-size:clamp(38px,10vw,66px);max-width:11ch;margin:13px 0 11px}.hero .hero-copy>.slogan{max-width:none}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1000px){html:lang(zh-CN) .hero #title.label-hero-title{font-size:clamp(35px,6vw,61px);margin:7px 0 9px}html:lang(en) .hero #title.label-hero-title{font-size:clamp(29px,4.8vw,49px);margin:7px 0 9px;max-width:11ch}}
 </style>
 
 </head><body>
@@ -483,13 +503,13 @@ html:lang(en) .artist-name h3{font-size:34px}
 <nav aria-label="主导航"><a href="#artists" data-zh="艺人" data-en="Artists">艺人</a><a href="#albums" data-zh="专辑" data-en="Albums">专辑</a><a href="#about" data-zh="关于" data-en="About">关于</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav></div></header>
 <main id="top">
 <section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow" data-zh="第一观测者 · 虚拟音乐人" data-en="THE FIRST OBSERVER · VIRTUAL ARTIST">第一观测者 · 虚拟音乐人</p><h1 id="title"><img class="noir-wordmark" src="./yunh-noir-mark.webp" width="997" height="357" alt="昀赫"><span class="noir-name-en"><img src="./yunh-english-signature.png" width="1774" height="887" alt="YUN H"></span></h1>
+<div class="hero-copy"><p class="eyebrow" data-zh="中国虚拟音乐厂牌" data-en="A VIRTUAL MUSIC LABEL FROM CHINA">中国虚拟音乐厂牌</p><h1 id="title" class="label-hero-title" data-zh="昀赫音乐" data-en="YUN H AI SOUND LAB">昀赫音乐</h1>
 <p class="slogan" data-zh="让世界听见中国。" data-en="Let the world hear China.">让世界听见中国。</p>
 <div class="hero-actions">
 <a class="hero-albums-link" href="#albums"><span data-zh="浏览专辑" data-en="Explore albums">浏览专辑</span><span aria-hidden="true">↘</span></a>
 <a href="#brand-film" class="hero-film-link"><span data-zh="观看品牌片" data-en="Watch the film">观看品牌片</span><span aria-hidden="true">↘</span></a>
 </div></div>
-<figure class="hero-frame"><picture><source media="(max-width:730px) and (orientation:portrait)" srcset="./yunh-mobile-chr001.webp"><img src="./yunh-hero-chr001.webp" width="1920" height="819" fetchpriority="high" alt="昀赫的艺术家肖像" id="portrait"></picture><video id="portrait-loop" muted autoplay playsinline webkit-playsinline loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video><picture class="observer-overlay" aria-hidden="true"><source media="(max-width:730px) and (orientation:portrait)" srcset="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22941%22%20height%3D%221672%22%20viewBox%3D%220%200%20941%201672%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b0b9bb%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.68%22%3E%3Cpath%20d%3D%22M280%20616h26%20M385%20616h23%20M268%20628h-31l-49%2055h-68%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22683%22%20r%3D%223%22%20fill%3D%22%23bc9859%22%20opacity%3D%22.70%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22719%22%20fill%3D%22%23bac4c4%22%20opacity%3D%22.75%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20letter-spacing%3D%223%22%3ECHR-001%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aeb8ba%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.27%22%3E%3Cpath%20d%3D%22M730%20542h24l18-18h39%20M679%20821h20l19%2020h64%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2217%22%20letter-spacing%3D%222%22%20fill%3D%22%23adb6b8%22%20opacity%3D%22.35%22%3E%3Ctext%20x%3D%22772%22%20y%3D%22514%22%3EOPT%3C%2Ftext%3E%3Ctext%20x%3D%22718%22%20y%3D%22863%22%3ESYNC%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221920%22%20height%3D%22819%22%20viewBox%3D%220%200%201920%20819%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b0b9bb%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.69%22%3E%3Cpath%20d%3D%22M1303%20372h22%20M1373%20372h16%20M1290%20380h-51l-42%2041h-158%20M1021%20421h7%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%221197%22%20cy%3D%22421%22%20r%3D%222.6%22%20fill%3D%22%23bc9859%22%20opacity%3D%22.70%22%2F%3E%3Ctext%20x%3D%221039%22%20y%3D%22444%22%20fill%3D%22%23bac4c4%22%20opacity%3D%22.75%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20letter-spacing%3D%222.2%22%3ECHR-001%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aeb8ba%22%20stroke-width%3D%221.0%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.27%22%3E%3Cpath%20d%3D%22M1634%20332h18l16-13h36%20M1567%20507h18l18%2017h58%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20letter-spacing%3D%222%22%20fill%3D%22%23adb6b8%22%20opacity%3D%22.35%22%3E%3Ctext%20x%3D%221668%22%20y%3D%22311%22%3EOPT%3C%2Ftext%3E%3Ctext%20x%3D%221603%22%20y%3D%22541%22%3ESYNC%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" decoding="async" alt=""></picture></figure><a class="hero-index" href="#featured"><span class="hero-index-line" aria-hidden="true"></span><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">向下探索</span></a>
+<figure class="hero-frame"><picture><source media="(max-width:730px) and (orientation:portrait)" srcset="./yunh-mobile-chr001.webp"><img src="./yunh-hero-chr001.webp" width="1920" height="819" fetchpriority="high" alt="昀赫音乐厂牌主视觉" id="portrait"></picture><video id="portrait-loop" muted autoplay playsinline webkit-playsinline loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video></figure><a class="hero-index" href="#featured"><span class="hero-index-line" aria-hidden="true"></span><span data-zh="向下探索" data-en="SCROLL TO EXPLORE">向下探索</span></a>
 </div></section>
 <section id="artists" class="artist-roster" aria-labelledby="artists-title">
 <div class="wrap"><div class="artist-heading">
@@ -497,23 +517,23 @@ html:lang(en) .artist-name h3{font-size:34px}
 <div class="artist-intro"><p class="artist-mission" data-zh="让世界听见中国。" data-en="Let the world hear China.">让世界听见中国。</p><p class="artist-sub" data-zh="中国诞生，面向全球舞台。" data-en="Born in China. Made for the world.">中国诞生，面向全球舞台。</p></div></div>
 <div class="artist-track" id="artist-track" aria-label="旗下艺人 / Artists">
 <a class="artist-card artist-yunhe" href="./artist-yunhe.html">
-      <figure class="artist-portrait"><img src="./yunh-about-human.webp" width="800" height="1000" loading="lazy" decoding="async" alt="昀赫 / YUNHE"></figure>
+      <figure class="artist-portrait"><img src="./yunh-about-human.webp" width="800" height="1000" loading="lazy" decoding="async" alt="昀赫 / YUNHE"><span class="artist-signature sig-yunhe" aria-hidden="true"><img class="sig-zh-mark" src="./yunh-noir-mark.webp" alt="" loading="lazy"><img class="sig-en-mark" src="./yunh-english-signature.png" alt="" loading="lazy"></span></figure>
       <div class="artist-caption"><span class="artist-no">YUN H AI SOUND LAB / 01</span>
        <div class="artist-name"><div><h3><span data-zh="昀赫" data-en="YUNHE">昀赫</span></h3><p class="artist-roman" data-zh="YUNHE" data-en="昀赫">YUNHE</p></div><span class="artist-arrow" aria-hidden="true">↗</span></div>
        <p class="artist-tag" data-zh="男声叙事 · 东方哲思" data-en="Narrative vocals · Eastern philosophy">男声叙事 · 东方哲思</p>
       </div></a><a class="artist-card artist-xingyin" href="./artist-xingyin.html">
-      <figure class="artist-portrait"><img src="./artist-lyra-cool.webp" width="800" height="1000" loading="lazy" decoding="async" alt="星吟 / LYRA"></figure>
+      <figure class="artist-portrait"><img src="./artist-lyra-cool.webp" width="800" height="1000" loading="lazy" decoding="async" alt="星吟 / LYRA"><span class="artist-signature sig-lyra" aria-hidden="true"><span class="sig-cn">星吟</span><span class="sig-en">Lyra</span></span></figure>
       <div class="artist-caption"><span class="artist-no">YUN H AI SOUND LAB / 02</span>
        <div class="artist-name"><div><h3><span data-zh="星吟" data-en="LYRA">星吟</span></h3><p class="artist-roman" data-zh="LYRA" data-en="星吟">LYRA</p></div><span class="artist-arrow" aria-hidden="true">↗</span></div>
        <p class="artist-tag" data-zh="国际艺术流行 · 沉浸女声" data-en="International art pop · Immersive vocals">国际艺术流行 · 沉浸女声</p>
       </div></a><a class="artist-card artist-jiangyi" href="./artist-jiangyi.html">
-      <figure class="artist-portrait"><img src="./artist-jiangyi.webp" width="800" height="1000" loading="lazy" decoding="async" alt="绛衣 / JIANGYI"></figure>
+      <figure class="artist-portrait"><img src="./artist-jiangyi.webp" width="800" height="1000" loading="lazy" decoding="async" alt="绛衣 / JIANGYI"><span class="artist-signature sig-jiangyi" aria-hidden="true"><span class="sig-cn">绛衣</span><span class="sig-en">Jiangyi</span></span></figure>
       <div class="artist-caption"><span class="artist-no">YUN H AI SOUND LAB / 03</span>
        <div class="artist-name"><div><h3><span data-zh="绛衣" data-en="JIANGYI">绛衣</span></h3><p class="artist-roman" data-zh="JIANGYI" data-en="绛衣">JIANGYI</p></div><span class="artist-arrow" aria-hidden="true">↗</span></div>
        <p class="artist-tag" data-zh="中国戏曲 · 当代跨界艺术" data-en="Chinese opera · Contemporary crossover">中国戏曲 · 当代跨界艺术</p>
       </div></a>
 <a class="artist-card artist-atlas07" href="./artist-atlas07.html">
-      <figure class="artist-portrait"><img src="./artist-atlas07.webp" width="800" height="1000" loading="lazy" decoding="async" alt="星图终端 / ATLAS//07"></figure>
+      <figure class="artist-portrait"><img src="./artist-atlas07.webp" width="800" height="1000" loading="lazy" decoding="async" alt="星图终端 / ATLAS//07"><span class="artist-signature sig-atlas07" aria-hidden="true"><span class="sig-cn">星图终端</span><span class="sig-en">ATLAS//07</span></span></figure>
       <div class="artist-caption"><span class="artist-no">YUN H AI SOUND LAB / 04 · BAND</span>
        <div class="artist-name"><div><h3><span data-zh="星图终端" data-en="ATLAS//07">星图终端</span></h3><p class="artist-roman" data-zh="ATLAS//07" data-en="星图终端">ATLAS//07</p></div><span class="artist-arrow" aria-hidden="true">↗</span></div>
        <p class="artist-tag" data-zh="虚拟乐队 · 跨界舞台" data-en="Virtual band · Crossover performance">虚拟乐队 · 跨界舞台</p>
@@ -631,13 +651,13 @@ function openAlbum(id){
  $('album-dialog').scrollTop=0; $('close-album').focus({preventScroll:true});
 }
 function render(){
- document.documentElement.lang=S('zh-CN','en');document.title=S('昀赫 · YUN H AI SOUND LAB','YUN H AI SOUND LAB');
+ document.documentElement.lang=S('zh-CN','en');document.title=S('昀赫音乐 · YUN H AI SOUND LAB','YUN H AI SOUND LAB');
  for(const e of document.querySelectorAll('[data-zh][data-en]'))e.textContent=e.dataset[lang];
  for(const e of document.querySelectorAll('[data-label-zh]')){const label=lang==='en'?e.dataset.labelEn:e.dataset.labelZh;e.setAttribute('aria-label',label);e.title=label;}
  $('lang').textContent=S('EN','中');$('lang').setAttribute('aria-label',S('Switch to English','切换至中文'));
  const editorialBio={zh:['昀赫音乐是一家诞生于中国、面向世界的虚拟音乐厂牌。旗下拥有昀赫、星吟 LYRA、绛衣三位独立虚拟音乐人，以及承担器乐、配器和伴奏演绎的星图终端 ATLAS//07。让世界听见中国，是厂牌共同的使命。','厂牌作品库已收录 14 张专辑、286 首曲目，融合中国器乐、现代电子、艺术流行、戏曲、管弦乐及跨界声音。以中国故事为根，以世界音乐语言为舞台，让不同的声音被更多人听见。','《错代》从上世纪五十年代写到九十年代，用五首流行歌曲探索时间的破绽；《大荒谣》以十二个时辰呈现天地轮回；《丹青·万象》为十二种中国传统色彩谱曲。','《手稿》以十首钢琴独奏记录亲情，《一香一生》以六首古琴曲探索香文化与人生。作品、艺人和不同文化场景，共同构成昀赫音乐的声音世界。'],en:['YUN H AI SOUND LAB is a virtual music label born in China and created for a global audience. Its roster brings together three independent virtual artists, YUNHE, LYRA and JIANGYI, and the collective ATLAS//07 for instrumental interpretation, arrangement and accompaniment. Let the world hear China is the label’s shared mission.','Its catalogue contains 14 albums and 286 tracks, blending Chinese instruments, contemporary electronics, art pop, xiqu, orchestral music and cross-genre sound. Rooted in Chinese stories and expressed through the language of music, these works are made to be heard around the world.','Another Era travels through five decades of imagined popular music, from the 1950s to the 1990s. The Great Wilderness Chronicle follows the twelve divisions of a traditional Chinese day. The Chromatic Atlas turns twelve traditional Chinese colours into music.','Manuscript records the bonds of family through ten solo piano pieces; One Incense, One Lifetime explores incense culture and the stages of life through six guqin works. Together, artists, compositions and cultural settings form the sonic world of YUN H AI SOUND LAB.']};
  $('bio-text').replaceChildren(...editorialBio[lang].map(v=>E('p',v)));
- $('portrait').alt=S('昀赫的艺术家肖像','Artist portrait of YUN H'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
+ $('portrait').alt=S('昀赫音乐厂牌主视觉','YUN H AI SOUND LAB visual'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
 }
 $('featured-open').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=e.currentTarget;openAlbum('one-incense-one-lifetime');});
 $('lang').addEventListener('click',()=>{lang=S('en','zh');try{localStorage.setItem('yunh-site-lang',lang)}catch{}render();});
