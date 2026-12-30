@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="把旧故事，唱成新歌。14 张专辑、286 首收录曲目，听见中式器乐与电子声响的相遇。">
+<meta name="description" content="把旧故事，唱成新歌。14 张专辑、287 首收录曲目，听见中式器乐与电子声响的相遇。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YUN H AI SOUND LAB">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://music.stargaze.asia/">
 <meta property="og:title" content="昀赫 · YUN H AI SOUND LAB">
-<meta property="og:description" content="把旧故事，唱成新歌。14 张专辑、286 首收录曲目，听见中式器乐与电子声响的相遇。">
+<meta property="og:description" content="把旧故事，唱成新歌。14 张专辑、287 首收录曲目，听见中式器乐与电子声响的相遇。">
 <meta property="og:image" content="https://music.stargaze.asia/yunh-share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="360">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="昀赫 YUN H AI SOUND LAB 圆形徽标">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="昀赫 · YUN H AI SOUND LAB">
-<meta name="twitter:description" content="把旧故事，唱成新歌。14 张专辑、286 首收录曲目，听见中式器乐与电子声响的相遇。">
+<meta name="twitter:description" content="把旧故事，唱成新歌。14 张专辑、287 首收录曲目，听见中式器乐与电子声响的相遇。">
 <meta name="twitter:image" content="https://music.stargaze.asia/yunh-share.png">
 <meta name="twitter:image:alt" content="YUN H AI SOUND LAB logo">
 <meta name="theme-color" content="#080808">
@@ -421,7 +421,7 @@ html:lang(zh-CN) .about .bio .bio-copy #bio-text{max-width:none}
 html:lang(en) .about .bio #about-title{font-size:clamp(35px,4.1vw,58px);line-height:1.02;overflow-wrap:normal}
 @media(max-width:760px){.about .bio{grid-template-columns:1fr;gap:clamp(18px,4vw,30px)}.about .bio .bio-copy #bio-text{margin-top:0}}
 </style>
-<script defer src="./catalog.js?v=20261230-audit286"></script>
+<script defer src="./catalog.js?v=20261230-audit287"></script>
 
 <style id="artist-roster-styles">
 .artist-roster{padding:clamp(60px,8vw,112px) 0 clamp(58px,7vw,103px);background:var(--page);color:var(--ink);border-block:1px solid var(--rule);overflow:hidden;outline:none}
@@ -633,7 +633,7 @@ function albumBlocks(){
   b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',S('打开专辑：','Open album: ')+name);
   b.addEventListener('click',()=>{trigger=b;openAlbum(a.id);});return b;
  }));
- $('catalog-summary').textContent=S('本站共收录 '+C.albums.length+' 张专辑 · 286 首曲目',C.albums.length+' albums · 286 catalogued tracks');
+ $('catalog-summary').textContent=S('本站共收录 '+C.albums.length+' 张专辑 · 287 首曲目',C.albums.length+' albums · 287 catalogued tracks');
 }
 function paintAlbum(a){
  $('album-kicker').textContent='YUN H / '+String(C.albums.indexOf(a)+1).padStart(2,'0');
@@ -655,7 +655,7 @@ function render(){
  for(const e of document.querySelectorAll('[data-zh][data-en]'))e.textContent=e.dataset[lang];
  for(const e of document.querySelectorAll('[data-label-zh]')){const label=lang==='en'?e.dataset.labelEn:e.dataset.labelZh;e.setAttribute('aria-label',label);e.title=label;}
  $('lang').textContent=S('EN','中');$('lang').setAttribute('aria-label',S('Switch to English','切换至中文'));
- const editorialBio={zh:['昀赫音乐是一家诞生于中国、面向世界的虚拟音乐厂牌。签约艺人包括昀赫、星吟 LYRA、绛衣三位独立虚拟音乐人，以及承担器乐、配器和伴奏演绎的星图终端 ATLAS//07。让世界听见中国，是厂牌共同的使命。','厂牌作品库已收录 14 张专辑、286 首曲目，融合中国器乐、现代电子、艺术流行、戏曲、管弦乐及跨界声音。以中国故事为根，以世界音乐语言为舞台，让不同的声音被更多人听见。','《错代》从上世纪五十年代写到九十年代，用五首流行歌曲探索时间的破绽；《大荒谣》以十二个时辰呈现天地轮回；《丹青·万象》为十二种中国传统色彩谱曲。','《手稿》以十首钢琴独奏记录亲情，《一香一生》以六首古琴曲探索香文化与人生。作品、艺人和不同文化场景，共同构成昀赫音乐的声音世界。'],en:['YUN H AI SOUND LAB is a virtual music label born in China and created for a global audience. Its signed roster brings together three independent virtual artists, YUNHE, LYRA and JIANGYI, and the collective ATLAS//07 for instrumental interpretation, arrangement and accompaniment. Let the world hear China is the label’s shared mission.','Its catalogue contains 14 albums and 286 tracks, blending Chinese instruments, contemporary electronics, art pop, xiqu, orchestral music and cross-genre sound. Rooted in Chinese stories and expressed through the language of music, these works are made to be heard around the world.','Another Era travels through five decades of imagined popular music, from the 1950s to the 1990s. The Great Wilderness Chronicle follows the twelve divisions of a traditional Chinese day. The Chromatic Atlas turns twelve traditional Chinese colours into music.','Manuscript records the bonds of family through ten solo piano pieces; One Incense, One Lifetime explores incense culture and the stages of life through six guqin works. Together, artists, compositions and cultural settings form the sonic world of YUN H AI SOUND LAB.']};
+ const editorialBio={zh:['昀赫音乐是一家诞生于中国、面向世界的虚拟音乐厂牌。签约艺人包括昀赫、星吟 LYRA、绛衣三位独立虚拟音乐人，以及承担器乐、配器和伴奏演绎的星图终端 ATLAS//07。让世界听见中国，是厂牌共同的使命。','厂牌作品库已收录 14 张专辑、287 首曲目，融合中国器乐、现代电子、艺术流行、戏曲、管弦乐及跨界声音。以中国故事为根，以世界音乐语言为舞台，让不同的声音被更多人听见。','《错代》从上世纪五十年代写到九十年代，用五首流行歌曲探索时间的破绽；《大荒谣》以十二个时辰呈现天地轮回；《丹青·万象》为十二种中国传统色彩谱曲。','《手稿》以十首钢琴独奏记录亲情，《一香一生》以六首古琴曲探索香文化与人生。作品、艺人和不同文化场景，共同构成昀赫音乐的声音世界。'],en:['YUN H AI SOUND LAB is a virtual music label born in China and created for a global audience. Its signed roster brings together three independent virtual artists, YUNHE, LYRA and JIANGYI, and the collective ATLAS//07 for instrumental interpretation, arrangement and accompaniment. Let the world hear China is the label’s shared mission.','Its catalogue contains 14 albums and 287 tracks, blending Chinese instruments, contemporary electronics, art pop, xiqu, orchestral music and cross-genre sound. Rooted in Chinese stories and expressed through the language of music, these works are made to be heard around the world.','Another Era travels through five decades of imagined popular music, from the 1950s to the 1990s. The Great Wilderness Chronicle follows the twelve divisions of a traditional Chinese day. The Chromatic Atlas turns twelve traditional Chinese colours into music.','Manuscript records the bonds of family through ten solo piano pieces; One Incense, One Lifetime explores incense culture and the stages of life through six guqin works. Together, artists, compositions and cultural settings form the sonic world of YUN H AI SOUND LAB.']};
  $('bio-text').replaceChildren(...editorialBio[lang].map(v=>E('p',v)));
  $('portrait').alt=S('昀赫音乐厂牌主视觉','YUN H AI SOUND LAB visual'); $('close-album').setAttribute('aria-label',S('关闭专辑','Close album')); albumBlocks();if(selected)paintAlbum(selected);
 }
