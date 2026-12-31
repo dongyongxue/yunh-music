@@ -496,7 +496,14 @@ html:lang(en) .hero #title.label-hero-title{font-size:clamp(50px,6.1vw,88px);lin
 @media(orientation:landscape) and (max-height:500px) and (max-width:1000px){html:lang(zh-CN) .hero #title.label-hero-title{font-size:clamp(35px,6vw,61px);margin:7px 0 9px}html:lang(en) .hero #title.label-hero-title{font-size:clamp(29px,4.8vw,49px);margin:7px 0 9px;max-width:11ch}}
 </style>
 
-<style>.artist-stats{font-size:12px;line-height:1.65;color:#aaaeb9;margin:9px 0 0;font-variant-numeric:tabular-nums;letter-spacing:.01em}</style></head><body>
+<style>.artist-stats{font-size:12px;line-height:1.65;color:#aaaeb9;margin:9px 0 0;font-variant-numeric:tabular-nums;letter-spacing:.01em}</style><style>
+/* Footer breathing room: preserve comfortable spacing beyond the final legal line. */
+.site-footer{padding-bottom:36px}
+@media(max-width:700px){
+  .site-footer{padding-bottom:48px;padding-bottom:calc(48px + env(safe-area-inset-bottom, 0px))}
+}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="yunh-mark-fine" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="erode" radius="0.48"/></filter><filter id="yunh-en-signature" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .25 .8 .09 0 -.10" result="stroke"/><feFlood flood-color="#e5d7b9" result="gold"/><feComposite in="gold" in2="stroke" operator="in"/></filter></defs></svg>
 <a class="skip" href="#albums">跳到专辑 / Skip to albums</a>
 <header class="topbar"><div class="wrap nav"><a href="#top" class="brand" aria-label="YUN H AI SOUND LAB"><img src="./yunh-logo.webp" width="32" height="32" alt=""><span class="brand-wordmark">YUN H AI SOUND LAB</span></a>
