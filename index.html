@@ -305,14 +305,16 @@ html,body,.hero,.featured,.shelf,.film,.about,.platforms,.site-footer,#official-
 #brand-film{background:var(--page);border:0;color-scheme:dark}
 .film-frame{position:relative;aspect-ratio:16/9;background:var(--page)}
 #pulse-video{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:var(--page);color-scheme:dark;border-radius:4px}
-.film-start{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--ink)}
-.film-start[hidden],#film-endframe[hidden]{display:none}
-#film-endframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4px}
-.film-frame.is-ended #pulse-video{visibility:hidden}
-.film-start span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#080808bc;transition:background .2s}
-.film-start:hover span{background:#252525}
-#play-film-text{padding:0;min-height:44px;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#film-endframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4px;pointer-events:none}
+#film-endframe[hidden]{display:none}
+.film-frame:not(.is-playing) #pulse-video{visibility:hidden}
+.film-meta{justify-content:flex-end;gap:10px}
+#play-film-text{display:inline-flex;align-items:center;gap:8px;padding:0;min-height:44px;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #play-film-text.is-playing{visibility:hidden}
+.film-action-icon{display:grid;place-items:center;flex:none;width:29px;height:29px;color:var(--accent);transition:color .2s}
+.film-action-icon svg{width:29px;height:29px}
+#play-film-text:hover .film-action-icon{color:#f1dbc0}
+.film-meta .film-duration{border-left:1px solid #baab8260;padding-left:9px;color:#aeb2b1;font-size:11px;letter-spacing:.04em}
 .featured .eyebrow,.archive-kicker,.platform-group h3{color:var(--accent)}
 .footer-connect h2,.platforms h2,.section-head h2,.featured h2{color:var(--ink)}
 .footer-note,.platform-note,#catalog-summary,.featured-lede{color:#bdbcb7}
@@ -572,10 +574,9 @@ html:lang(en) .hero #title.label-hero-title{font-size:clamp(50px,6.1vw,88px);lin
   <div class="film-tile" data-enter data-step="1">
     <div class="film-frame">
       <video id="pulse-video" preload="none" playsinline tabindex="0" aria-label="YUN H AI SOUND LAB" poster="./yunh-lab-endframe.webp" src="./yunh-lab-film.mp4"></video>
-      <button class="film-start" id="open-film" type="button" aria-controls="pulse-video" aria-label="播放昀赫品牌短片" data-label-zh="播放昀赫品牌短片" data-label-en="Play the YUN H brand film"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
-      <img class="film-endframe" id="film-endframe" src="./yunh-lab-endframe.webp" alt="YUN H AI SOUND LAB" width="1280" height="720" hidden>
+      <img class="film-endframe" id="film-endframe" src="./yunh-lab-endframe.webp" alt="YUN H AI SOUND LAB" width="1280" height="720">
     </div>
-    <div class="film-meta"><button type="button" class="film-action" id="play-film-text" aria-controls="pulse-video"><span data-zh="播放短片" data-en="Play film">播放短片</span></button><span>00:15</span></div>
+    <div class="film-meta"><button type="button" class="film-action" id="play-film-text" aria-controls="pulse-video"><span class="film-action-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14.3" stroke="currentColor" stroke-width=".65" stroke-dasharray="33 11 33 13"/><circle cx="18" cy="18" r="10.8" stroke="currentColor" stroke-opacity=".55" stroke-width=".7"/><path d="M18 1.7v3.8m0 25v3.8M1.7 18h3.8m25 0h3.8" stroke="currentColor" stroke-width=".8"/><path d="M15 12.5 23 18l-8 5.5Z" fill="currentColor"/></svg></span><span data-zh="播放短片" data-en="Play film">播放短片</span></button><span class="film-duration">00:15</span></div>
   </div>
 </div></section>
 <section id="about" class="about" aria-labelledby="about-title"><div class="wrap bio" data-enter>
@@ -675,22 +676,31 @@ render();const aid=new URL(location.href).searchParams.get('album');if(aid){open
 });</script>
 <script>
 (()=>{
-const player=document.getElementById('pulse-video'), cover=document.getElementById('open-film'), label=document.getElementById('play-film-text');
+const player=document.getElementById('pulse-video'), frame=player.closest('.film-frame'), cover=document.getElementById('film-endframe'), label=document.getElementById('play-film-text');
+let started=false;
 function start(event){
-  const fromKeyboard=event.detail===0;
+  if(started)return;
+  started=true;
+  frame.classList.add('is-playing');
   player.controls=true;
-  const playback=player.play();
   cover.hidden=true;
   label.classList.add('is-playing');
-  if(fromKeyboard)player.focus({preventScroll:true});
-  playback.catch(()=>{player.controls=true;});
+  if(event.detail===0)player.focus({preventScroll:true});
+  player.play().catch(()=>{
+    started=false;
+    frame.classList.remove('is-playing');
+    player.controls=false;
+    cover.hidden=false;
+    label.classList.remove('is-playing');
+    label.focus({preventScroll:true});
+  });
 }
-cover.addEventListener('click',start);
 label.addEventListener('click',start);
 player.addEventListener('ended',()=>{
   player.controls=false;
-  player.closest('.film-frame').classList.add('is-ended');
-  document.getElementById('film-endframe').hidden=false;
+  frame.classList.remove('is-playing');
+  frame.classList.add('is-ended');
+  cover.hidden=false;
 });
 })();
 </script>
