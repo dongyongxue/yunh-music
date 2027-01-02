@@ -308,6 +308,9 @@ html,body,.hero,.featured,.shelf,.film,.about,.platforms,.site-footer,#official-
 #pulse-video{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:var(--page);color-scheme:dark;border-radius:4px}
 #film-endframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4px;pointer-events:none}
 #film-endframe[hidden]{display:none}
+.film-frame.is-playing #film-endframe{opacity:0;transition:none}
+.film-frame.is-playing.is-returning #film-endframe{opacity:1;transition:opacity 1s cubic-bezier(.25,.1,.25,1)}
+@media(prefers-reduced-motion:reduce){.film-frame.is-playing.is-returning #film-endframe{transition:none}}
 .film-frame:not(.is-playing) #pulse-video{visibility:hidden}
 .film-meta{justify-content:flex-end;gap:10px}
 #play-film-text{display:inline-flex;align-items:center;gap:8px;padding:0;min-height:44px;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -578,8 +581,8 @@ html:lang(en) .hero #title.label-hero-title{font-size:clamp(50px,6.1vw,88px);lin
   </div>
   <div class="film-tile" data-enter data-step="1">
     <div class="film-frame">
-      <video id="pulse-video" preload="none" playsinline tabindex="0" aria-label="YUN H AI SOUND LAB" poster="./yunh-voice-13s-20270102-cover.webp" src="./yunh-voice-13s-20270102.mp4"></video>
-      <img class="film-endframe" id="film-endframe" src="./yunh-voice-13s-20270102-cover.webp" alt="YUN H AI SOUND LAB" width="1280" height="720">
+      <video id="pulse-video" preload="none" playsinline tabindex="0" aria-label="YUN H AI SOUND LAB" poster="./yunh-voice-13s-minimal-poster-20270102.webp" src="./yunh-voice-13s-20270102.mp4"></video>
+      <img class="film-endframe" id="film-endframe" src="./yunh-voice-13s-minimal-poster-20270102.webp" alt="YUN H AI SOUND LAB" width="1280" height="720">
     </div>
     <div class="film-meta"><button type="button" class="film-action" id="play-film-text" aria-controls="pulse-video"><span class="film-action-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14.3" stroke="currentColor" stroke-width=".65" stroke-dasharray="33 11 33 13"/><circle cx="18" cy="18" r="10.8" stroke="currentColor" stroke-opacity=".55" stroke-width=".7"/><path d="M18 1.7v3.8m0 25v3.8M1.7 18h3.8m25 0h3.8" stroke="currentColor" stroke-width=".8"/><path d="M15 12.5 23 18l-8 5.5Z" fill="currentColor"/></svg></span><span data-zh="播放短片" data-en="Play film">播放短片</span></button><span class="film-duration">00:13</span></div>
   </div>
@@ -705,11 +708,20 @@ function start(event){
 label.addEventListener('click',start);
 player.addEventListener('ended',()=>{
   player.controls=false;
-  frame.classList.remove('is-playing');
-  frame.classList.add('is-ended');
   cover.hidden=false;
-  started=false;
-  label.classList.remove('is-playing');
+  // Keep the last decoded video frame visible while the full-size poster fades above it.
+  const finish=()=>{
+    frame.classList.remove('is-playing','is-returning');
+    frame.classList.add('is-ended');
+    started=false;
+    label.classList.remove('is-playing');
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  cover.getBoundingClientRect();
+  frame.classList.add('is-returning');
+  const done=event=>{if(event.target===cover&&event.propertyName==='opacity'){clearTimeout(fallback);cover.removeEventListener('transitionend',done);finish();}};
+  cover.addEventListener('transitionend',done);
+  const fallback=setTimeout(()=>{cover.removeEventListener('transitionend',done);finish();},1200);
 });
 })();
 </script>
