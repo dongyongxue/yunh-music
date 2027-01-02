@@ -1,0 +1,24 @@
+{
+  "name": "昀赫音乐 · YUN H AI SOUND LAB",
+  "short_name": "昀赫音乐",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#080808",
+  "background_color": "#080808",
+  "icons": [
+    {
+      "src": "./yunh-app-192.png?v=logo20270102",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./yunh-app-512.png?v=logo20270102",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
